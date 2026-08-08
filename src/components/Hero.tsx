@@ -20,7 +20,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
       showButtons: false,
     },
     {
-      subtitle: "CONCEPTRICE & DÉVELOPPEUSE",
+      subtitle: "CONCEPTRICE ET DÉVELOPPEUSE",
       title: "Je suis également",
       highlight: "Développeuse Web",
       description: "Je crée des sites clairs, fonctionnels, interactifs et parfaitement adaptés à vos besoins et vos objectifs.",
@@ -70,23 +70,21 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
             >
               <div className="flex flex-col gap-1.5">
                 <span className="text-[#FF4E00] font-mono text-xs uppercase tracking-widest font-semibold">
-                  [ 0{currentSlide + 1} ] {slides[currentSlide].subtitle}
+                     {slides[currentSlide].subtitle}
                 </span>
-                <span className="opacity-40 text-[10px] font-mono uppercase tracking-[0.25em]">
-                  Bénin, Parakou
-                </span>
+               
               </div>
 
               <h1 className="text-5xl md:text-8xl font-display font-black leading-[0.85] tracking-tighter uppercase">
                 {currentSlide === 0 ? (
                   <>
-                    <span className="block text-[#F5F5F0]/40 text-xl font-mono lowercase tracking-normal mb-3">[ je m'appelle ]</span>
+                    <span className="block text-[#F5F5F0]/40 text-xl font-mono lowercase tracking-normal mb-3"> je m'appelle </span>
                     <span className="block text-[#F5F5F0]">Damienne</span>
                     <span className="block text-[#FF4E00] opacity-95">Tawan</span>
                   </>
                 ) : (
                   <>
-                    <span className="block text-[#F5F5F0]/40 text-xl font-mono lowercase tracking-normal mb-3">[ je suis ]</span>
+                    <span className="block text-[#F5F5F0]/40 text-xl font-mono lowercase tracking-normal mb-3"> je suis </span>
                     <span className="block text-[#FF4E00] opacity-95">Développeuse</span>
                     <span className="block text-[#F5F5F0]">Web</span>
                   </>
@@ -104,14 +102,12 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
                       onClick={onContactClick}
                       className="group flex items-center justify-center h-11 px-6 bg-[#FF4E00] hover:bg-[#e04200] text-white text-[10px] font-bold uppercase tracking-widest transition-all rounded-none cursor-pointer"
                     >
-                      <MessageSquare size={14} className="mr-2 transition-transform group-hover:scale-110" />
                       ME CONTACTER
                     </button>
                     <button
                       onClick={onProjectsClick}
                       className="group flex items-center justify-center h-11 px-6 bg-transparent border border-white/20 hover:border-[#FF4E00] text-[#F5F5F0] hover:text-[#FF4E00] text-[10px] font-bold uppercase tracking-widest transition-all rounded-none cursor-pointer"
                     >
-                      <Briefcase size={14} className="mr-2 transition-transform group-hover:translate-x-0.5" />
                       MES PROJETS
                     </button>
                   </>
@@ -120,7 +116,6 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
                     onClick={onContactClick}
                     className="group flex items-center justify-center h-11 px-6 bg-[#F5F5F0] hover:bg-white text-black text-[10px] font-bold uppercase tracking-widest transition-all rounded-none cursor-pointer shadow-md"
                   >
-                    <MessageSquare size={14} className="mr-2 transition-transform group-hover:scale-110" />
                     ME RECRUTER
                   </button>
                 )}
@@ -142,7 +137,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
             
             {/* Image frame - sharp editorial borders */}
             <div className="relative border border-white/10 p-2.5 bg-[#151515] max-w-[340px] md:max-w-[380px]">
-              <div className="relative overflow-hidden aspect-[1/1] bg-[#0A0A0A] border border-white/5">
+              <div className="relative overflow-hidden h-97 w-67aspect-[1/1] bg-[#0A0A0A] border border-white/5">
                 <img
                   src={PERSONAL_INFO.profileImage}
                   alt={PERSONAL_INFO.name}

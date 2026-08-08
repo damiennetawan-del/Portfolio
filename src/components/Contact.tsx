@@ -73,11 +73,9 @@ export default function Contact() {
         
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <span className="text-xs font-mono text-gold-500 uppercase tracking-widest block mb-2">[ contact ]</span>
           <h2 className="text-3xl md:text-5xl font-display font-black text-[#F5F5F0] uppercase tracking-tighter">
             Contactez <span className="text-gold-500">Moi</span>
           </h2>
-          <div className="h-[2px] w-12 bg-gold-500 mx-auto mt-4" />
         </div>
 
         {/* Contact info grid */}
@@ -89,9 +87,7 @@ export default function Contact() {
                 key={index}
                 className="bg-[#151515] border border-white/5 p-6 rounded-none flex flex-col items-center text-center hover:border-gold-500 transition-all duration-300"
               >
-                <div className="w-12 h-12 bg-gold-500/10 text-gold-500 rounded-none flex items-center justify-center mb-4">
-                  <IconComponent size={18} />
-                </div>
+                
                 <h3 className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest mb-2">
                   {card.title}
                 </h3>
@@ -117,7 +113,7 @@ export default function Contact() {
         {/* Contact message form and layout */}
         <div className="max-w-3xl mx-auto bg-[#151515] border border-white/5 rounded-none p-8 md:p-12 relative">
           <h3 className="text-sm font-mono font-bold text-white mb-6 uppercase tracking-widest text-center">
-            [ Envoyez-moi un message ]
+            Envoyez-moi un message
           </h3>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -196,7 +192,6 @@ export default function Contact() {
                   <span className="animate-pulse">Envoi en cours...</span>
                 ) : (
                   <>
-                    <Send size={12} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     Envoyer le message
                   </>
                 )}

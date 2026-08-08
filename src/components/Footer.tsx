@@ -7,10 +7,9 @@ interface FooterProps {
 
 export default function Footer({ onNavClick }: FooterProps) {
   const socialLinks = [
-    { icon: Facebook, url: 'https://facebook.com', label: 'Facebook' },
-    { icon: Twitter, url: 'https://twitter.com', label: 'Twitter' },
-    { icon: Instagram, url: 'https://instagram.com', label: 'Instagram' },
-    { icon: Linkedin, url: 'https://linkedin.com', label: 'LinkedIn' },
+    { icon: Facebook, url: 'https://www.facebook.com/Damienne.Tawan', label: 'Facebook' },
+    { icon: Instagram, url: 'https://www.instagram.com/tawandamienne?igsh=MTQ2NGpzMzByYnQxdQ==', label: 'Instagram' },
+    { icon: Linkedin, url: 'https://www.linkedin.com/in/damienne-tawan-781214359?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn' },
     { icon: Mail, url: `mailto:${PERSONAL_INFO.email}`, label: 'Email' },
   ];
 
@@ -36,7 +35,7 @@ export default function Footer({ onNavClick }: FooterProps) {
         {/* Column 1: A propos & Social networks */}
         <div className="space-y-6">
           <h4 className="text-xs font-mono font-bold text-white uppercase tracking-widest block mb-1">
-            [ A propos ]
+            A propos
           </h4>
           <p className="text-[#F5F5F0]/60 text-sm leading-relaxed font-serif italic">
             Je suis facilement joignable via les réseaux sociaux ou par message WhatsApp. N'hésitez pas à me contacter pour toute opportunité ou projet.
@@ -63,7 +62,7 @@ export default function Footer({ onNavClick }: FooterProps) {
         {/* Column 2: Liens rapides */}
         <div className="space-y-6">
           <h4 className="text-xs font-mono font-bold text-white uppercase tracking-widest block mb-1">
-            [ Liens ]
+            Liens
           </h4>
           <ul className="space-y-3">
             {quickLinks.map((link, index) => (
@@ -83,7 +82,7 @@ export default function Footer({ onNavClick }: FooterProps) {
         {/* Column 3: Services */}
         <div className="space-y-6">
           <h4 className="text-xs font-mono font-bold text-white uppercase tracking-widest block mb-1">
-            [ Service ]
+            Service
           </h4>
           <ul className="space-y-3">
             <li>
@@ -101,7 +100,7 @@ export default function Footer({ onNavClick }: FooterProps) {
             <li>
               <span className="flex items-center gap-1.5 text-gray-400 text-xs uppercase font-mono tracking-widest">
                 <ChevronRight size={12} className="text-gray-600" />
-                Intégration Django / WP
+                Django / WordPress
               </span>
             </li>
           </ul>
@@ -110,11 +109,10 @@ export default function Footer({ onNavClick }: FooterProps) {
         {/* Column 4: Questions & Contact Direct */}
         <div className="space-y-6">
           <h4 className="text-xs font-mono font-bold text-white uppercase tracking-widest block mb-1">
-            [ contact direct ]
+            contact direct
           </h4>
           <ul className="space-y-4">
             <li className="flex items-start gap-3">
-              <Phone size={14} className="text-gold-500 shrink-0 mt-0.5" />
               <a
                 href={`https://wa.me/${PERSONAL_INFO.whatsapp.replace('+', '')}`}
                 target="_blank"
@@ -125,7 +123,6 @@ export default function Footer({ onNavClick }: FooterProps) {
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <Mail size={14} className="text-gold-500 shrink-0 mt-0.5" />
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="text-gray-400 hover:text-gold-500 text-sm leading-relaxed transition-colors cursor-pointer break-all font-mono"
@@ -134,7 +131,6 @@ export default function Footer({ onNavClick }: FooterProps) {
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin size={14} className="text-gold-500 shrink-0 mt-0.5" />
               <span className="text-gray-400 text-sm leading-relaxed">
                 Parakou, Bénin
               </span>
@@ -147,7 +143,7 @@ export default function Footer({ onNavClick }: FooterProps) {
       {/* Bottom copyrights & Back-to-top */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10 text-center md:text-left">
         <p className="text-xs text-gray-500 font-mono">
-          © 2026 {PERSONAL_INFO.name} — Tous droits réservés | Template basé sur Colorlib
+          © 2026 {PERSONAL_INFO.name}
         </p>
 
         {/* Back to top button */}

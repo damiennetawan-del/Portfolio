@@ -61,7 +61,7 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
           onClick={() => handleNavClick('home')}
           className="text-xl font-display font-black tracking-tighter uppercase text-[#F5F5F0] hover:text-gold-500 transition-colors cursor-pointer"
         >
-          DAMIENNE<span className="text-gold-500 font-sans">_</span>
+          DAMIENNE<span className="text-gold-500 font-sans"></span>
         </button>
 
         {/* Desktop Navigation & Available Badge */}

@@ -1,7 +1,7 @@
 import { Project, ResumeItem, Skill, Service } from './types';
 
 export const PERSONAL_INFO = {
-  name: 'Damienne TAWAN',
+  name: 'Damienne S. TAWAN',
   firstName: 'Damienne',
   lastName: 'TAWAN',
   role: 'Développeuse Web',
@@ -13,8 +13,8 @@ export const PERSONAL_INFO = {
   email: 'damiennetawan@gmail.com',
   phone: '01 40 50 79 58',
   completedProjects: 5,
-  profileImage: '/src/assets/images/damienne_profile_1783801764094.jpg',
-  cvUrl: '#' // We will handle this dynamically
+  profileImage: '/src/assets/images/moi.jpeg',
+  cvUrl: '/src/assets/images/CV(3).pdf' 
 };
 
 export const RESUME_ITEMS: ResumeItem[] = [
@@ -57,11 +57,11 @@ export const RESUME_ITEMS: ResumeItem[] = [
 ];
 
 export const SKILLS: Skill[] = [
-  { name: 'WordPress', level: 80 },
+  { name: 'WordPress', level: 90 },
   { name: 'Figma', level: 50 },
-  { name: 'HTML5', level: 60 },
-  { name: 'CSS3', level: 50 },
-  { name: 'Django', level: 40 }
+  { name: 'HTML5', level: 80 },
+  { name: 'CSS3', level: 60 },
+  { name: 'Django', level: 60 }
 ];
 
 export const SERVICES: Service[] = [

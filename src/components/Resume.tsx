@@ -16,11 +16,9 @@ export default function Resume() {
         
         {/* Section Heading */}
         <div className="text-center mb-20">
-          <span className="text-xs font-mono text-gold-500 uppercase tracking-widest block mb-2">[ timeline ]</span>
           <h2 className="text-3xl md:text-5xl font-display font-black text-[#F5F5F0] uppercase tracking-tighter">
             Résumé de <span className="text-gold-500">mon parcours</span>
           </h2>
-          <div className="h-[2px] w-12 bg-gold-500 mx-auto mt-4" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -28,11 +26,8 @@ export default function Resume() {
           {/* Left Column: Education */}
           <div className="space-y-8">
             <div className="flex items-center gap-4 border-b border-white/10 pb-4">
-              <div className="p-2.5 bg-gold-500/10 text-gold-500 rounded-none">
-                <GraduationCap size={20} />
-              </div>
               <h3 className="text-lg font-display font-black text-[#F5F5F0] uppercase tracking-wider">
-                Éducation & Études
+                Éducation et Études
               </h3>
             </div>
 
@@ -44,7 +39,6 @@ export default function Resume() {
                   
                   {/* Year Tag */}
                   <div className="inline-flex items-center gap-1.5 bg-gold-500/10 text-gold-500 font-mono text-[10px] font-bold px-3 py-1 rounded-none border border-gold-500/20 mb-3 uppercase tracking-wider">
-                    <Calendar size={10} />
                     {item.year}
                   </div>
 
@@ -56,7 +50,6 @@ export default function Resume() {
                     <span className="text-gold-500 font-bold uppercase font-mono tracking-wider text-[11px]">{item.subtitle}</span>
                     <span className="hidden sm:inline text-white/10">•</span>
                     <span className="flex items-center gap-1 text-gray-400">
-                      <MapPin size={11} />
                       {item.location}
                     </span>
                   </div>
@@ -72,11 +65,8 @@ export default function Resume() {
           {/* Right Column: Training / Experience */}
           <div className="space-y-8">
             <div className="flex items-center gap-4 border-b border-white/10 pb-4">
-              <div className="p-2.5 bg-gold-500/10 text-gold-500 rounded-none">
-                <Briefcase size={20} />
-              </div>
               <h3 className="text-lg font-display font-black text-[#F5F5F0] uppercase tracking-wider">
-                Formations & Expériences
+                Formations en développement en web
               </h3>
             </div>
 
@@ -88,7 +78,6 @@ export default function Resume() {
                   
                   {/* Year Tag */}
                   <div className="inline-flex items-center gap-1.5 bg-gold-500/10 text-gold-500 font-mono text-[10px] font-bold px-3 py-1 rounded-none border border-gold-500/20 mb-3 uppercase tracking-wider">
-                    <Calendar size={10} />
                     {item.year}
                   </div>
 
@@ -100,7 +89,6 @@ export default function Resume() {
                     <span className="text-gold-500 font-bold uppercase font-mono tracking-wider text-[11px]">{item.subtitle}</span>
                     <span className="hidden sm:inline text-white/10">•</span>
                     <span className="flex items-center gap-1 text-gray-400">
-                      <MapPin size={11} />
                       {item.location}
                     </span>
                   </div>

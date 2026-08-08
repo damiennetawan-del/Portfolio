@@ -12,11 +12,9 @@ export default function Skills() {
         
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <span className="text-xs font-mono text-gold-500 uppercase tracking-widest block mb-2">[ expertise ]</span>
           <h2 className="text-3xl md:text-5xl font-display font-black text-[#F5F5F0] uppercase tracking-tighter">
             Mes <span className="text-gold-500">Compétences</span>
           </h2>
-          <div className="h-[2px] w-12 bg-gold-500 mx-auto mt-4" />
         </div>
 
         {/* Skills bars grid */}
@@ -43,16 +41,7 @@ export default function Skills() {
             </div>
           ))}
         </div>
-
-        {/* Supporting taglines underneath */}
-        <div className="mt-12 text-center text-[10px] text-gray-500 font-mono flex flex-wrap justify-center gap-x-6 gap-y-2 uppercase tracking-widest">
-          <span>⚡ APPRENTISSAGE CONTINU</span>
-          <span className="text-white/10">•</span>
-          <span>📐 CONCEPTION MODULAIRE</span>
-          <span className="text-white/10">•</span>
-          <span>💻 CODE PROPRE & SÉCURISÉ</span>
-        </div>
-
+        
       </div>
     </section>
   );

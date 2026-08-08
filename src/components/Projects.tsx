@@ -18,11 +18,9 @@ export default function Projects() {
         
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <span className="text-xs font-mono text-gold-500 uppercase tracking-widest block mb-2">[ portfolio ]</span>
           <h2 className="text-3xl md:text-5xl font-display font-black text-[#F5F5F0] uppercase tracking-tighter">
-            Mes <span className="text-gold-500">Projets</span>
+            Quelques <span className="text-gold-500">Projets</span>
           </h2>
-          <div className="h-[2px] w-12 bg-gold-500 mx-auto mt-4" />
         </div>
 
         {/* Projects Grid */}
