@@ -1,20 +1,25 @@
 import { Project, ResumeItem, Skill, Service } from './types';
 
+const profileImage = new URL('./assets/images/moi.jpeg', import.meta.url).href;
+const cvUrl = new URL('./assets/images/CV (3).pdf', import.meta.url).href;
+const pharmashopImage = new URL('./assets/images/project_pharmashop_1783801781216.jpg', import.meta.url).href;
+const cuisineImage = new URL('./assets/images/project_cuisine_1783801797051.jpg', import.meta.url).href;
+
 export const PERSONAL_INFO = {
   name: 'Damienne S. TAWAN',
   firstName: 'Damienne',
   lastName: 'TAWAN',
   role: 'Développeuse Web',
   subRole: 'Étudiante en Informatique de Gestion',
-  bio: "Je suis actuellement étudiante en informatique de gestion à l'IUT (Institut Universitaire de Technologie) de l'Université de Parakou. Passionnée par les technologies et le développement d'applications, je crée des sites clairs, fonctionnels et adaptés à vos besoins.",
+  bio: "Je suis actuellement étudiante en informatique de gestion à l'IUT (Institut Universitaire de Technologie) de l'Université de Parakou. Je m'intéresse aux technologies. J'accorde aussi une grande importance au travail en équipe et aux échanges avec les autres. Je reste ouverte aux collaborations.",
   birthDate: '21 février 2007',
   address: 'Parakou, Bénin',
   whatsapp: '+229 53707075',
   email: 'damiennetawan@gmail.com',
   phone: '01 40 50 79 58',
   completedProjects: 5,
-  profileImage: '/src/assets/images/moi.jpeg',
-  cvUrl: '/src/assets/images/CV(3).pdf' 
+  profileImage,
+  cvUrl
 };
 
 export const RESUME_ITEMS: ResumeItem[] = [
@@ -53,6 +58,33 @@ export const RESUME_ITEMS: ResumeItem[] = [
     location: 'FORMATION EN PRÉSENTIEL',
     description: "Formation en développement d'applications web robustes avec Django (Python). Modélisation de bases de données, architecture MVT, sécurisation des endpoints et intégration fluide de templates Bootstrap / Tailwind.",
     category: 'experience'
+  },
+  {
+    id: 'res-5',
+    year: 'De juin à août 2026',
+    title: 'Participation au programme MYD',
+    subtitle: 'Mentoring Youth in Digital',
+    location: 'DEXTREM HUB',
+    description: 'Participation au programme MYD (Mentoring Youth in Digital), organisé par Dextrem Hub.',
+    category: 'experience'
+  },
+  {
+    id: 'res-6',
+    year: 'juin 2026',
+    title: 'Point focal ISOC Bénin',
+    subtitle: 'Responsabilité associative',
+    location: 'ISOC BÉNIN',
+    description: "Point focal de l'Internet Society (ISOC) au Bénin.",
+    category: 'experience'
+  },
+  {
+    id: 'res-7',
+    year: 'juin 2026',
+    title: 'Parcours avec Waxangari Labs',
+    subtitle: 'Parcours professionnel',
+    location: 'WAXANGARI LABS',
+    description: 'Parcours avec Waxangari Labs.',
+    category: 'experience'
   }
 ];
 
@@ -68,20 +100,17 @@ export const SERVICES: Service[] = [
   {
     id: 'srv-1',
     title: 'Création de sites web',
-    description: 'Vous avez un projet web ? Je le transforme en site simple, pratique, réactif et agréable à utiliser. Contactez-moi pour concrétiser votre projet avec les meilleures technologies du moment.',
-    iconName: 'Globe'
+    description: 'Vous avez un projet web ? Je le transforme en site simple, pratique, réactif et agréable à utiliser. Contactez-moi pour concrétiser votre projet avec les meilleures technologies du moment.'
   },
   {
     id: 'srv-2',
     title: 'UI/UX Design',
-    description: 'Conception de maquettes graphiques claires et modernes sous Figma. Analyse du parcours utilisateur pour des interfaces engageantes, intuitives et mémorables.',
-    iconName: 'Layout'
+    description: 'Conception de maquettes graphiques claires et modernes sous Figma. Analyse du parcours utilisateur pour des interfaces engageantes, intuitives et mémorables.'
   },
   {
     id: 'srv-3',
     title: 'Développement Back-end',
-    description: "Structuration et sécurisation de vos applications web avec le framework Django. Gestion de bases de données, API REST et interfaces d'administration robustes.",
-    iconName: 'Cpu'
+    description: "Structuration et sécurisation de vos applications web avec le framework Django. Gestion de bases de données, API REST et interfaces d'administration robustes."
   }
 ];
 
@@ -92,8 +121,8 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce / Médical',
     description: 'Achat de comprimés pharmaceutiques',
     fullDescription: 'Bienvenue sur Pharmashop, votre boutique en ligne spécialisée dans la vente de comprimés et compléments de qualité. Nous sélectionnons avec soin chaque produit pour vous garantir efficacité, sécurité et prix abordables.',
-    image: '/src/assets/images/project_pharmashop_1783801781216.jpg',
-    tech: ['WordPress', 'WooCommerce', 'Figma', 'HTML5', 'CSS3'],
+    image: pharmashopImage,
+    tech: ['Django','Bootstrap','Figma', 'HTML5', 'CSS3'],
     client: 'Pharmacies de Parakou',
     date: 'Octobre 2025'
   },
@@ -103,8 +132,8 @@ export const PROJECTS: Project[] = [
     category: 'Restauration / Vitrine',
     description: 'Bienvenue chez D_S CUISINE',
     fullDescription: 'Une plateforme en ligne élégante pour commander des plats raffinés et savoureux. Conçue avec un design moderne haut de gamme, permettant de parcourir le menu du chef, de réserver des tables pour vos événements et de passer des commandes en livraison ou à emporter.',
-    image: '/src/assets/images/project_cuisine_1783801797051.jpg',
-    tech: ['Django', 'Bootstrap', 'HTML5', 'CSS3', 'JavaScript'],
+    image: cuisineImage,
+    tech: ['WordPress', 'WooCommerce', 'HTML5', 'CSS3', 'JavaScript'],
     client: 'D_S Cuisine & Traiteur',
     date: 'Décembre 2025'
   }

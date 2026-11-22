@@ -1,5 +1,5 @@
 import { PERSONAL_INFO } from '../data';
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, ChevronRight, ArrowUp } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Mail, ChevronRight, ArrowUp } from 'lucide-react';
 
 interface FooterProps {
   onNavClick: (id: string) => void;
@@ -15,7 +15,7 @@ export default function Footer({ onNavClick }: FooterProps) {
 
   const quickLinks = [
     { name: 'Accueil', id: 'home' },
-    { name: 'A propos', id: 'about' },
+    { name: 'À propos', id: 'about' },
     { name: 'Service', id: 'services' },
     { name: 'Projets', id: 'projects' },
     { name: 'Contact', id: 'contact' },
@@ -26,18 +26,15 @@ export default function Footer({ onNavClick }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#0A0A0A] border-t border-white/10 pt-20 pb-8 relative overflow-hidden">
-      {/* Decorative gradient light */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[150px] bg-gold-500/5 blur-[100px] rounded-none pointer-events-none" />
-
+    <footer className="bg-[#171412] border-t border-white/10 pt-20 pb-8 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10 pb-16">
         
         {/* Column 1: A propos & Social networks */}
         <div className="space-y-6">
-          <h4 className="text-xs font-mono font-bold text-white uppercase tracking-widest block mb-1">
+          <h4 className="text-xs font-mono font-semibold text-white uppercase tracking-widest block mb-1">
             A propos
           </h4>
-          <p className="text-[#F5F5F0]/60 text-sm leading-relaxed font-serif italic">
+          <p className="text-[#F3EEE9]/70 text-sm leading-relaxed">
             Je suis facilement joignable via les réseaux sociaux ou par message WhatsApp. N'hésitez pas à me contacter pour toute opportunité ou projet.
           </p>
           <div className="flex gap-2 pt-2">
@@ -50,7 +47,7 @@ export default function Footer({ onNavClick }: FooterProps) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 bg-[#151515] border border-white/5 rounded-none flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold-500 hover:border-gold-500 transition-all cursor-pointer"
+                  className="w-10 h-10 bg-[#211B18] border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold-600 hover:border-gold-600 transition-colors cursor-pointer"
                 >
                   <IconComponent size={14} />
                 </a>
@@ -69,7 +66,7 @@ export default function Footer({ onNavClick }: FooterProps) {
               <li key={index}>
                 <button
                   onClick={() => onNavClick(link.id)}
-                  className="group flex items-center gap-1.5 text-gray-400 hover:text-gold-500 text-xs uppercase font-mono tracking-widest transition-colors cursor-pointer text-left"
+                  className="group flex items-center gap-1.5 text-gray-400 hover:text-gold-300 text-xs uppercase font-mono tracking-widest transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight size={12} className="text-gray-600 group-hover:text-gold-500 transition-transform group-hover:translate-x-0.5" />
                   {link.name}
@@ -117,7 +114,7 @@ export default function Footer({ onNavClick }: FooterProps) {
                 href={`https://wa.me/${PERSONAL_INFO.whatsapp.replace('+', '')}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-gray-400 hover:text-gold-500 text-sm leading-relaxed transition-colors cursor-pointer font-mono"
+                className="text-gray-400 hover:text-gold-300 text-sm leading-relaxed transition-colors cursor-pointer font-mono"
               >
                 {PERSONAL_INFO.whatsapp}
               </a>
@@ -125,7 +122,7 @@ export default function Footer({ onNavClick }: FooterProps) {
             <li className="flex items-start gap-3">
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="text-gray-400 hover:text-gold-500 text-sm leading-relaxed transition-colors cursor-pointer break-all font-mono"
+                className="text-gray-400 hover:text-gold-300 text-sm leading-relaxed transition-colors cursor-pointer break-all font-mono"
               >
                 {PERSONAL_INFO.email}
               </a>
@@ -149,7 +146,7 @@ export default function Footer({ onNavClick }: FooterProps) {
         {/* Back to top button */}
         <button
           onClick={handleScrollToTop}
-          className="group p-3 bg-[#151515] hover:bg-[#FF4E00] text-gray-400 hover:text-white rounded-none border border-white/5 hover:border-[#FF4E00] transition-all cursor-pointer shadow-lg"
+          className="group p-3 bg-[#211B18] hover:bg-gold-600 text-gray-400 hover:text-white rounded-lg border border-white/10 hover:border-gold-600 transition-colors cursor-pointer"
           aria-label="Retour en haut"
         >
           <ArrowUp size={14} className="transition-transform group-hover:-translate-y-0.5" />

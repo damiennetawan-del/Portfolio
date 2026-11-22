@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -30,7 +31,7 @@ export default function App() {
     }
   };
 
-  // Intersection Observer to update active menu link on scroll
+
   useEffect(() => {
     const sections = ['home', 'about', 'resume', 'services', 'skills', 'projects', 'contact'];
     
@@ -44,28 +45,31 @@ export default function App() {
           const height = element.offsetHeight;
           
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
+            setActiveSection((current) => current === sectionId ? current : sectionId);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-black overflow-hidden selection:bg-gold-500 selection:text-black">
-      {/* Dynamic light subtle ambient animations */}
-      <div className="absolute top-[20%] left-0 w-80 h-80 bg-gold-500/5 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-[60%] right-0 w-96 h-96 bg-amber-600/5 blur-[150px] rounded-full pointer-events-none" />
-      
+    <MotionConfig reducedMotion="user">
+    <div className="relative min-h-screen overflow-hidden bg-[#171412] selection:bg-gold-500 selection:text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-[#F3EEE9] focus:px-4 focus:py-3 focus:text-[#211B18]"
+      >
+        Passer au contenu
+      </a>
       {/* Navigation Header */}
       <Header activeSection={activeSection} setActiveSection={setActiveSection} />
 
       {/* Main content sections */}
-      <main>
+      <main id="main-content">
         <Hero
           onContactClick={() => scrollToSection('contact')}
           onProjectsClick={() => scrollToSection('projects')}
@@ -81,5 +85,6 @@ export default function App() {
       {/* Footer component */}
       <Footer onNavClick={scrollToSection} />
     </div>
+    </MotionConfig>
   );
 }
