@@ -1,50 +1,14 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { ArrowUpRight, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
+import Reveal from './Reveal';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'drafted'>('idle');
 
-  const contactCards = [
-    {
-      title: 'ADRESSE',
-      value: 'Ville de Parakou, Bénin, quartier Ladjifarani',
-      url: 'https://maps.google.com/?q=Parakou+Benin',
-      isLink: true
-    },
-    {
-      title: 'NUMÉRO DE CONTACT',
-      value: PERSONAL_INFO.phone,
-      url: `tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`,
-      isLink: true
-    },
-    {
-      title: 'E-MAIL',
-      value: PERSONAL_INFO.email,
-      url: `mailto:${PERSONAL_INFO.email}`,
-      isLink: true
-    },
-    {
-      title: 'WHATSAPP',
-      value: PERSONAL_INFO.whatsapp,
-      url: `https://wa.me/${PERSONAL_INFO.whatsapp.replace('+', '')}`,
-      isLink: true
-    }
-  ];
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    setSubmitStatus('idle');
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const subject = formData.subject.trim() || `Prise de contact - ${PERSONAL_INFO.name}`;
     const body = [
       `Nom : ${formData.name.trim()}`,
@@ -58,148 +22,133 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#171412] relative overflow-hidden border-b border-white/10">
-      {/* Background section text */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 text-9xl md:text-[14rem] font-display font-black text-white/[0.012] select-none pointer-events-none tracking-widest uppercase">
-        Contact
-      </div>
+    <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
+      <Reveal className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-12">
+        <div>
+          <p className="section-kicker">Contact</p>
+          <h2 className="section-title mt-4 max-w-md">Parlons de ce que vous souhaitez construire.</h2>
+          <p className="mt-5 max-w-md text-base leading-7 text-muted">
+            Recrutement, stage, collaboration freelance, projet numérique ou échange avec une communauté : je serai heureuse de vous lire.
+          </p>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-[#F3EEE9] uppercase tracking-tight">
-            Contactez <span className="text-gold-500">Moi</span>
-          </h2>
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="interactive-control mt-8 inline-flex items-center gap-2 text-base font-semibold text-accent hover:text-accent-strong"
+          >
+            <Mail size={17} aria-hidden="true" /> {PERSONAL_INFO.email}
+          </a>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={PERSONAL_INFO.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="interactive-control inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-ink hover:border-accent hover:text-accent"
+            >
+              <Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-dashed border-line px-4 text-sm text-muted" aria-label="Lien GitHub à renseigner">
+              <Github size={15} aria-hidden="true" /> GitHub · lien à ajouter
+            </span>
+            <a
+              href={PERSONAL_INFO.cvUrl}
+              download
+              className="interactive-control inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-ink hover:border-accent hover:text-accent"
+            >
+              <FileDown size={15} aria-hidden="true" /> CV
+            </a>
+          </div>
         </div>
 
-        {/* Contact info grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {contactCards.map((card, index) => {
-            return (
-              <div
-                key={index}
-                className="bg-[#211B18] border border-white/10 p-6 rounded-xl flex flex-col items-center text-center hover:border-gold-500/60 transition-colors duration-300"
-              >
-                
-                <h3 className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest mb-2">
-                  {card.title}
-                </h3>
-                {card.isLink ? (
-                  <a
-                    href={card.url}
-                    target={card.url?.startsWith('https://') ? '_blank' : undefined}
-                    rel={card.url?.startsWith('https://') ? 'noreferrer' : undefined}
-                    className="text-white hover:text-gold-500 transition-colors font-medium text-sm leading-relaxed cursor-pointer font-mono"
-                  >
-                    {card.value}
-                  </a>
-                ) : (
-                  <span className="text-white font-medium text-sm leading-relaxed">
-                    {card.value}
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <div className="rounded-2xl border border-line bg-surface p-5 sm:p-8">
+          <h3 className="font-display text-xl font-semibold text-ink">Écrire un message</h3>
+          <p className="mt-2 text-sm leading-6 text-muted">
+            Le formulaire prépare un courriel dans votre application de messagerie. Vous pourrez le relire avant l’envoi.
+          </p>
 
-        {/* Contact message form and layout */}
-        <div className="max-w-3xl mx-auto bg-[#211B18] border border-white/10 rounded-xl p-6 md:p-10 relative">
-          <h3 className="text-sm font-mono font-bold text-white mb-6 uppercase tracking-widest text-center">
-            Envoyez-moi un message
-          </h3>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-1.5">
-                <label htmlFor="name" className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-wider">
-                  Votre nom
-                </label>
+          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="form-label">Votre nom</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   value={formData.name}
-                  onChange={handleChange}
+                  onChange={(event) => {
+                    setFormData((previous) => ({ ...previous, name: event.target.value }));
+                    setSubmitStatus('idle');
+                  }}
                   required
-                  placeholder="Ex. Damien SOUROU"
                   maxLength={100}
                   autoComplete="name"
-                  className="w-full bg-[#171412] border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:border-gold-400 outline-none transition-colors placeholder:text-gray-500 font-sans"
+                  className="form-control"
                 />
               </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="email" className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-wider">
-                  Votre e-mail
-                </label>
+              <div>
+                <label htmlFor="email" className="form-label">Votre e-mail</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   value={formData.email}
-                  onChange={handleChange}
+                  onChange={(event) => {
+                    setFormData((previous) => ({ ...previous, email: event.target.value }));
+                    setSubmitStatus('idle');
+                  }}
                   required
-                  placeholder="Ex. damien@example.com"
                   maxLength={254}
                   autoComplete="email"
-                  className="w-full bg-[#171412] border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:border-gold-400 outline-none transition-colors placeholder:text-gray-500 font-sans"
+                  className="form-control"
                 />
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="subject" className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-wider">
-                Sujet du message
-              </label>
+            <div>
+              <label htmlFor="subject" className="form-label">Sujet</label>
               <input
                 type="text"
                 id="subject"
                 name="subject"
                 value={formData.subject}
-                onChange={handleChange}
-                placeholder="Ex. Projet e-commerce"
+                onChange={(event) => {
+                  setFormData((previous) => ({ ...previous, subject: event.target.value }));
+                  setSubmitStatus('idle');
+                }}
                 maxLength={150}
-                className="w-full bg-[#171412] border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:border-gold-400 outline-none transition-colors placeholder:text-gray-500 font-sans"
+                className="form-control"
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="message" className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-wider">
-                Votre message
-              </label>
+            <div>
+              <label htmlFor="message" className="form-label">Votre message</label>
               <textarea
                 id="message"
                 name="message"
                 value={formData.message}
-                onChange={handleChange}
+                onChange={(event) => {
+                  setFormData((previous) => ({ ...previous, message: event.target.value }));
+                  setSubmitStatus('idle');
+                }}
                 required
                 rows={5}
-                placeholder="Bonjour Damienne, j'aimerais collaborer avec vous sur un projet..."
                 maxLength={3000}
-                className="w-full bg-[#171412] border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:border-gold-400 outline-none transition-colors resize-y placeholder:text-gray-500 font-sans"
+                className="form-control resize-y"
               />
             </div>
 
-            <div className="pt-2">
-              <button
-                type="submit"
-                className="group w-full min-h-12 flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-500 text-white font-semibold text-xs uppercase tracking-widest rounded-lg shadow-md transition-colors cursor-pointer"
-              >
-                Préparer mon message
-              </button>
-            </div>
+            <button type="submit" className="interactive-control inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-strong">
+              Préparer le courriel <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
           </form>
 
           {submitStatus === 'drafted' && (
-            <p className="mt-5 text-center text-sm text-[#F3EEE9]/75" role="status" aria-live="polite">
-              Votre application de messagerie devrait s’ouvrir avec le message préparé. Vous pourrez le vérifier et l’envoyer depuis celle-ci.
+            <p className="mt-4 text-sm leading-6 text-accent" role="status" aria-live="polite">
+              Votre application de messagerie devrait s’ouvrir avec le message préparé. Vérifiez-le avant de l’envoyer.
             </p>
           )}
         </div>
-
-      </div>
+      </Reveal>
     </section>
   );
 }

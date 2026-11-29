@@ -1,55 +1,55 @@
 import { SKILLS } from '../data';
+import Reveal from './Reveal';
 
 export default function Skills() {
+  const specialties = SKILLS.filter((skill) => skill.category === 'specialty');
+  const additionalSkills = SKILLS.filter((skill) => skill.category === 'additional');
+
   return (
-    <section id="skills" className="py-24 bg-[#171412] relative overflow-hidden border-b border-white/10">
-      {/* Background section text */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 text-9xl md:text-[14rem] font-display font-black text-white/[0.012] select-none pointer-events-none tracking-widest uppercase">
-        Skills
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-[#F3EEE9] uppercase tracking-tight">
-            Mes <span className="text-gold-500">Compétences</span>
-          </h2>
+    <section id="skills" className="scroll-mt-24 border-b border-line py-20 sm:py-28">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+          <div>
+            <p className="section-kicker">Compétences</p>
+            <h2 className="section-title mt-4 max-w-sm">Mes outils, selon le projet.</h2>
+          </div>
+          <p className="max-w-xl pb-1 text-base leading-7 text-muted">
+            Un socle principal en Python, Django et WordPress, complété par des technologies frontend et backend.
+          </p>
         </div>
 
-        {/* Skills bars grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 bg-[#211B18] border border-white/10 p-6 md:p-10 rounded-xl">
-          {SKILLS.map((skill, index) => (
-            <div key={index} className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm font-bold text-white uppercase tracking-wider font-sans">
-                  {skill.name}
-                </span>
-                <span className="text-[10px] font-mono font-semibold text-gold-300 bg-gold-500/10 px-2.5 py-0.5 border border-gold-500/20 rounded-md">
-                  {skill.level}%
-                </span>
-              </div>
-              
-              {/* Progress bar container */}
-              <div
-                className="h-2 bg-[#171412] rounded-full overflow-hidden border border-white/5"
-                role="progressbar"
-                aria-label={`Niveau de compétence en ${skill.name}`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={skill.level}
-              >
-                {/* Progress bar fill - flat high-contrast accent */}
-                <div
-                  className="h-full bg-gold-500 rounded-full transition-all duration-700 ease-out"
-                  style={{ width: `${skill.level}%` }}
-                />
-              </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Spécialités principales</h3>
+            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              {specialties.map((skill) => (
+                <article key={skill.name} className="interactive-card rounded-2xl bg-accent px-5 py-5 text-white">
+                  <h4 className="font-display text-lg font-semibold">{skill.name}</h4>
+                  <p className="mt-2 text-sm leading-5 text-white/80">{skill.description}</p>
+                </article>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Autres technologies</h3>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {additionalSkills.map((skill) => (
+                <article key={skill.name} className="interactive-card rounded-2xl border border-line bg-surface p-5">
+                  <h4 className="font-display text-base font-semibold text-ink">{skill.name}</h4>
+                  <p className="mt-2 text-sm leading-5 text-muted">{skill.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
-        
-      </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+          <span className="mr-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Domaines</span>
+          <span className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink">Développement web</span>
+          <span className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink">Développement backend</span>
+        </div>
+      </Reveal>
     </section>
   );
 }

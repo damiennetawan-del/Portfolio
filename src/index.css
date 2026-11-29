@@ -1,43 +1,100 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+:root {
+  color-scheme: light;
+  --page: #f7f6f1;
+  --surface: #fffefa;
+  --surface-strong: #eeece4;
+  --ink: #1d303b;
+  --muted: #3f4a4e;
+  --line: #dce1dc;
+  --accent: #176b70;
+  --accent-strong: #105359;
+  --accent-soft: #e4f0ed;
+  --warm: #8b5a3a;
+}
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-gold-50: #f6f0eb;
-  --color-gold-100: #eadbd1;
-  --color-gold-200: #d9c0b0;
-  --color-gold-300: #c9a48b;
-  --color-gold-400: #bd9275;
-  --color-gold-500: #b78365;
-  --color-gold-600: #9f6a4f;
-  --color-gold-700: #81543f;
-  --color-gold-800: #60402f;
-  --color-gold-900: #422e23;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-warm: var(--warm);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
   }
+
   body {
-    @apply bg-[#171412] text-[#F3EEE9]/85 font-sans selection:bg-[#B78365] selection:text-white;
+    @apply bg-page font-sans text-ink antialiased;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-[#F3EEE9];
-  }
-  button, a {
+
+  button,
+  a {
     -webkit-tap-highlight-color: transparent;
   }
+
   :focus-visible {
-    outline: 2px solid #c9a48b;
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+@layer components {
+  .section-kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent;
+  }
+
+  .section-title {
+    @apply font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-ink;
+  }
+
+  .form-label {
+    @apply mb-2 block text-xs font-semibold text-ink;
+  }
+
+  .form-control {
+    @apply min-h-12 w-full rounded-xl border border-line bg-page px-4 py-3 text-sm text-ink transition-colors placeholder:text-muted/70 hover:border-accent/40 focus:border-accent focus:outline-none;
+  }
+
+  .interactive-control {
+    @apply transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-out;
+  }
+
+  .interactive-card {
+    @apply transition-[border-color,background-color,transform,box-shadow] duration-500 ease-out;
+  }
+
+  .interactive-control:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interactive-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgb(29 48 59 / 7%);
+  }
+
+  .interactive-control:hover {
+    transform: translateY(-1px);
   }
 }
 
@@ -45,20 +102,37 @@
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .interactive-card,
+  .interactive-control {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #171412;
+  background: var(--page);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #493b34;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--page);
+  border-radius: 999px;
+  background: #b6c1bc;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #b78365;
+  background: var(--accent);
 }

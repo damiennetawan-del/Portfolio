@@ -1,50 +1,34 @@
+import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '../data';
+import Reveal from './Reveal';
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 bg-[#171412] relative overflow-hidden border-b border-white/10">
-      {/* Background section text */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 text-9xl md:text-[14rem] font-display font-black text-white/[0.012] select-none pointer-events-none tracking-widest uppercase">
-        Services
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-[#F3EEE9] uppercase tracking-tight">
-            Mes <span className="text-gold-500">Services</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-sm md:text-base leading-relaxed text-[#F3EEE9]/70">
-            Je reste ouverte aux opportunités professionnelles, aux collaborations.
+    <section id="services" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+          <div>
+            <p className="section-kicker">Services</p>
+            <h2 className="section-title mt-4 max-w-sm">Créer, développer, faire évoluer.</h2>
+          </div>
+          <p className="max-w-xl pb-1 text-base leading-7 text-muted">
+            Pour un premier site, une application ou une amélioration ciblée de votre solution existante.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((service) => {
-            return (
-              <div
-                key={service.id}
-                className="group relative bg-[#211B18] hover:bg-[#28211e] border border-white/10 hover:border-gold-500/60 p-7 md:p-8 rounded-xl transition-colors duration-300"
-              >
-                {/* Service Icon inside a gorgeous container */}
-                <h3 className="text-lg font-display font-semibold uppercase text-white mb-4 group-hover:text-gold-300 transition-colors tracking-wide">
-                  {service.title}
-                </h3>
-
-                <p className="text-[#F3EEE9]/70 text-sm leading-relaxed group-hover:text-white/90 transition-colors">
-                  {service.description}
-                </p>
-
-                {/* Card Corner accent decoration */}
-                
+        <div className="mt-12 divide-y divide-line border-y border-line">
+          {SERVICES.map((service) => (
+            <article key={service.id} className="group grid gap-3 py-6 transition-colors duration-300 hover:bg-page/60 sm:grid-cols-[minmax(12rem,0.8fr)_1.2fr_auto] sm:items-center sm:gap-8 sm:px-4">
+              <h3 className="font-display text-lg font-semibold text-ink">{service.title}</h3>
+              <div>
+                <p className="text-sm leading-6 text-muted">{service.description}</p>
+                <p className="mt-1 text-sm leading-6 text-ink">{service.value}</p>
               </div>
-            );
-          })}
+              <ArrowUpRight size={17} className="hidden text-muted transition-colors group-hover:text-accent sm:block" aria-hidden="true" />
+            </article>
+          ))}
         </div>
-
-      </div>
+      </Reveal>
     </section>
   );
 }

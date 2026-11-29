@@ -1,183 +1,145 @@
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowDownRight, ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface HeroProps {
   onContactClick: () => void;
   onProjectsClick: () => void;
 }
 
+const slides = [
+  {
+    eyebrow: 'Python/Django & WordPress Developer · Parakou, Bénin',
+    title: 'Python, Django & WordPress',
+    description: PERSONAL_INFO.shortBio
+  },
+  {
+    eyebrow: 'IUT de Parakou · Bénin',
+    title: 'Étudiante en informatique de gestion',
+    description: 'Ma formation en informatique de gestion accompagne mon apprentissage du développement web et du backend.'
+  }
+];
+
 export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const slide = slides[currentSlide];
 
-  const slides = [
-    {
-      subtitle: "ÉTUDIANTE EN INFORMATIQUE DE GESTION",
-      title: "Je m'appelle",
-      highlight: PERSONAL_INFO.name,
-      description: PERSONAL_INFO.bio,
-      showButtons: false,
-    },
-    {
-      subtitle: "CONCEPTRICE ET DÉVELOPPEUSE",
-      title: "Je suis également",
-      highlight: "Développeuse Web",
-      description: "Je crée des sites clairs, fonctionnels, interactifs et parfaitement adaptés à vos besoins et vos objectifs.",
-      showButtons: true,
-    }
-  ];
-
-  const handlePrev = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
-  const handleNext = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  const showSlide = (index: number) => {
+    setCurrentSlide((index + slides.length) % slides.length);
   };
 
   return (
-    <section
-      id="home"
-      className="relative min-h-[90vh] bg-[#171412] flex items-center pt-24 overflow-hidden border-b border-white/10"
-    >
-      {/* Dynamic background element */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,#49372f_0%,transparent_52%)] opacity-20" />
+    <section id="home" className="relative flex min-h-[min(850px,100svh)] scroll-mt-24 items-center overflow-hidden border-b border-line pt-24">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-12">
+        <div className="order-1 lg:order-1">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-px w-9 bg-accent" aria-hidden="true" />
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{slide.eyebrow}</span>
+          </div>
 
-      {/* Grid subtle design accent */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+          <div className="min-h-[15.5rem] sm:min-h-[17rem]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={currentSlide}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
+              >
+                <h1
+                  aria-label={slide.title}
+                  className="max-w-3xl font-display text-[clamp(2.7rem,7vw,5.7rem)] font-semibold leading-[0.99] tracking-[-0.055em] text-ink"
+                >
+                  {slide.title.split(' ').map((word, index) => (
+                    <motion.span
+                      key={`${currentSlide}-${word}-${index}`}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.48,
+                        delay: shouldReduceMotion ? 0 : 0.08 + index * 0.055,
+                        ease: [0.22, 1, 0.36, 1]
+                      }}
+                      aria-hidden="true"
+                      className="mr-[0.22em] inline-block last:mr-0"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                  {currentSlide === 0 && <span aria-hidden="true" className="text-accent">.</span>}
+                </h1>
+                <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+                  {slide.description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 py-12">
-        
-        {/* Left Content Column */}
-        <div className="lg:col-span-7 flex flex-col justify-center min-h-[420px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, x: 20 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-6 text-left"
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onProjectsClick}
+              className="interactive-control inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-strong"
             >
-              <div className="flex flex-col gap-1.5">
-                <span className="text-gold-400 font-mono text-xs uppercase tracking-widest font-semibold">
-                     {slides[currentSlide].subtitle}
-                </span>
-               
-              </div>
+              Voir les projets <ArrowDownRight size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={onContactClick}
+              className="interactive-control inline-flex min-h-12 items-center rounded-full border border-line bg-surface px-6 text-sm font-semibold text-ink hover:border-accent hover:text-accent"
+            >
+              Me contacter
+            </button>
+            <a
+              href={PERSONAL_INFO.cvUrl}
+              download
+              className="interactive-control inline-flex min-h-12 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted hover:text-accent"
+            >
+              <FileDown size={16} aria-hidden="true" /> CV
+            </a>
+          </div>
 
-              <h1 className="text-5xl md:text-7xl xl:text-8xl font-display font-bold leading-[0.98] tracking-tight uppercase">
-                {currentSlide === 0 ? (
-                  <>
-                    <span className="block text-[#F3EEE9]/50 text-xl font-mono lowercase tracking-normal mb-3"> je m'appelle </span>
-                    <span className="block text-[#F3EEE9]">Damienne</span>
-                    <span className="block text-gold-400">Tawan</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="block text-[#F3EEE9]/50 text-xl font-mono lowercase tracking-normal mb-3"> je suis </span>
-                    <span className="block text-gold-400">Développeuse</span>
-                    <span className="block text-[#F3EEE9]">Web</span>
-                  </>
-                )}
-              </h1>
-
-              <p className="text-[#F3EEE9]/70 text-base md:text-lg max-w-xl leading-relaxed pt-2">
-                {slides[currentSlide].description}
-              </p>
-
-              <div className="pt-6 flex flex-wrap gap-4">
-                {slides[currentSlide].showButtons ? (
-                  <>
-                    <button
-                      onClick={onContactClick}
-                      className="group flex items-center justify-center min-h-11 px-6 bg-gold-600 hover:bg-gold-500 text-white text-xs font-semibold uppercase tracking-widest transition-colors rounded-lg cursor-pointer"
-                    >
-                      ME CONTACTER
-                    </button>
-                    <button
-                      onClick={onProjectsClick}
-                      className="group flex items-center justify-center min-h-11 px-6 bg-transparent border border-white/20 hover:border-gold-400 text-[#F3EEE9] hover:text-gold-300 text-xs font-semibold uppercase tracking-widest transition-colors rounded-lg cursor-pointer"
-                    >
-                      MES PROJETS
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    onClick={onContactClick}
-                    className="group flex items-center justify-center min-h-11 px-6 bg-[#F3EEE9] hover:bg-white text-[#211B18] text-xs font-semibold uppercase tracking-widest transition-colors rounded-lg cursor-pointer"
-                  >
-                    ME RECRUTER
-                  </button>
-                )}
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Right Image Column */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: shouldReduceMotion ? 0 : 0.12 }}
-            className="relative w-full max-w-[340px] md:max-w-[380px]"
-          >
-            {/* Ambient vermilion glow behind image */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gold-500/15 to-transparent blur-3xl rounded-full scale-110" />
-            
-            {/* Image frame - sharp editorial borders */}
-            <div className="relative border border-white/10 p-2.5 bg-[#211B18] rounded-xl shadow-2xl">
-              <div className="relative overflow-hidden aspect-[4/5] bg-[#171412] rounded-lg">
-                <img
-                  src={PERSONAL_INFO.profileImage}
-                  alt={`Portrait de ${PERSONAL_INFO.name}`}
-                  className="w-full h-full object-cover"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              </div>
-              
-              {/* Decorative border highlights */}
-              <div className="absolute -top-1 -left-1 w-6 h-6 border-t border-l border-gold-400" />
-              <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b border-r border-gold-400" />
+          <div className="mt-10 flex items-center gap-4">
+            <span className="font-mono text-xs text-muted" aria-live="polite">
+              0{currentSlide + 1} <span className="text-line">/</span> 0{slides.length}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => showSlide(currentSlide - 1)}
+                aria-label="Présentation précédente"
+                className="interactive-control rounded-full border border-line p-2 text-muted hover:border-accent hover:text-accent"
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => showSlide(currentSlide + 1)}
+                aria-label="Présentation suivante"
+                className="interactive-control rounded-full border border-line p-2 text-muted hover:border-accent hover:text-accent"
+              >
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </div>
 
-      {/* Slide Navigation Arrows */}
-      <div className="absolute bottom-12 left-6 md:left-12 flex gap-3 z-20">
-        <button
-          onClick={handlePrev}
-          className="p-3 border border-white/10 text-[#F3EEE9] hover:text-gold-300 hover:border-gold-400 bg-[#211B18]/70 hover:bg-[#211B18] transition-colors rounded-lg cursor-pointer"
-          aria-label="Slide précédente"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          onClick={handleNext}
-          className="p-3 border border-white/10 text-[#F3EEE9] hover:text-gold-300 hover:border-gold-400 bg-[#211B18]/70 hover:bg-[#211B18] transition-colors rounded-lg cursor-pointer"
-          aria-label="Slide suivante"
-        >
-          <ChevronRight size={18} />
-        </button>
-      </div>
-
-      {/* Slide indicators (bullets) */}
-      <div className="absolute bottom-16 right-6 md:right-12 flex gap-2 z-20">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setCurrentSlide(idx)}
-            className={`h-1.5 transition-all cursor-pointer ${
-              currentSlide === idx ? 'w-8 bg-gold-400' : 'w-2 bg-white/20 hover:bg-white/40'
-            }`}
-            aria-label={`Aller à la slide ${idx + 1}`}
-          />
-        ))}
+        <div className="group order-2 mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:order-2">
+          <div className="relative">
+            <div className="absolute -bottom-3 -left-3 h-full w-full rounded-[11rem_11rem_1.5rem_1.5rem] border border-warm/40" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[11rem_11rem_1.5rem_1.5rem] bg-surface-strong">
+              <img
+                src={PERSONAL_INFO.profileImage}
+                alt={`Portrait de ${PERSONAL_INFO.name}`}
+                className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.015]"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

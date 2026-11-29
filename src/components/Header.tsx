@@ -1,133 +1,135 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 interface HeaderProps {
   activeSection: string;
   setActiveSection: (sectionId: string) => void;
 }
 
+const navLinks = [
+  { name: 'Accueil', id: 'home' },
+  { name: 'À propos', id: 'about' },
+  { name: 'Engagements', id: 'community' },
+  { name: 'Parcours', id: 'resume' },
+  { name: 'Services', id: 'services' },
+  { name: 'Compétences', id: 'skills' },
+  { name: 'Projets', id: 'projects' },
+  { name: 'Contact', id: 'contact' }
+];
+
 export default function Header({ activeSection, setActiveSection }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { name: 'Accueil', id: 'home' },
-    { name: 'À propos', id: 'about' },
-    { name: 'Résumé', id: 'resume' },
-    { name: 'Services', id: 'services' },
-    { name: 'Compétences', id: 'skills' },
-    { name: 'Projets', id: 'projects' },
-    { name: 'Contact', id: 'contact' },
-  ];
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleNavClick = (id: string) => {
     setIsMobileMenuOpen(false);
     setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80; // height of sticky header
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
+    document.getElementById(id)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
   };
 
   return (
     <header
       id="main-header"
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#171412]/95 backdrop-blur-md border-b border-white/10 py-4 shadow-lg'
-          : 'bg-[#171412]/70 backdrop-blur-sm py-5'
+          ? 'border-line bg-page/95 py-3 shadow-sm backdrop-blur-md'
+          : 'border-transparent bg-page/85 py-4 backdrop-blur-sm'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        {/* Brand Logo */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <button
           type="button"
           onClick={() => handleNavClick('home')}
-          className="text-xl font-display font-bold tracking-tight uppercase text-[#F3EEE9] hover:text-gold-300 transition-colors cursor-pointer"
+          className="interactive-control font-display text-lg font-bold tracking-tight text-ink hover:text-accent"
           aria-label="Retour à l’accueil"
         >
-          DAMIENNE
+          DAMIENNE<span className="text-warm">.</span>
         </button>
 
-        {/* Desktop Navigation & Available Badge */}
-        <div className="hidden lg:flex items-center gap-8">
-          <nav aria-label="Navigation principale" className="flex gap-6 text-[11px] uppercase tracking-[0.12em] font-semibold">
-            {navLinks.map((link) => (
-              <button
-                type="button"
-                key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                aria-current={activeSection === link.id ? 'location' : undefined}
-                className={`transition-colors relative py-1 cursor-pointer hover:text-gold-400 ${
-                  activeSection === link.id ? 'text-gold-300' : 'text-[#F3EEE9]/70'
-                }`}
-              >
-                {link.name}
-                {activeSection === link.id && (
-                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-gold-500" />
-                )}
-              </button>
-            ))}
-          </nav>
+        <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:flex">
+          {navLinks.map((link) => (
+            <button
+              type="button"
+              key={link.id}
+              onClick={() => handleNavClick(link.id)}
+              aria-current={activeSection === link.id ? 'location' : undefined}
+              className={`interactive-control relative py-2 text-xs font-medium ${
+                activeSection === link.id ? 'text-accent' : 'text-muted hover:text-ink'
+              }`}
+            >
+              {link.name}
+              {activeSection === link.id && (
+                <motion.span
+                  layoutId="active-navigation-marker"
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-accent"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
+            </button>
+          ))}
+        </nav>
 
-          <div className="h-8 px-4 bg-[#F3EEE9] text-[#211B18] flex items-center text-[9px] font-bold uppercase tracking-widest rounded-full">
-            Disponible
-          </div>
-        </div>
-
-        {/* Mobile menu button */}
         <button
           type="button"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden text-white hover:text-gold-300 transition-colors p-2 rounded-lg"
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
+          className="interactive-control rounded-full border border-line p-2.5 text-ink hover:border-accent hover:text-accent xl:hidden"
           aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
       </div>
 
-      {/* Mobile Navigation Panel */}
-      {isMobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Navigation mobile" className="lg:hidden bg-[#211B18]/98 backdrop-blur-xl border-b border-white/10 absolute top-full left-0 w-full py-6 px-6 shadow-2xl">
-          <div className="flex flex-col space-y-4">
-            {navLinks.map((link) => (
-              <button
-                type="button"
-                key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                aria-current={activeSection === link.id ? 'location' : undefined}
-                className={`text-left text-xs uppercase tracking-widest font-semibold py-2 border-b border-white/5 last:border-0 cursor-pointer ${
-                  activeSection === link.id ? 'text-gold-300 pl-2' : 'text-[#F3EEE9]'
-                } transition-all`}
-              >
-                {link.name}
-              </button>
-            ))}
-            <div className="inline-flex h-8 px-4 bg-[#F3EEE9] text-[#211B18] items-center text-[9px] font-bold uppercase tracking-widest rounded-full w-fit mt-2">
-              Disponible pour projets
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Navigation mobile"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-full border-b border-line bg-page px-5 pb-5 pt-2 shadow-lg sm:px-8 xl:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col">
+              {navLinks.map((link) => (
+                <button
+                  type="button"
+                  key={link.id}
+                  onClick={() => handleNavClick(link.id)}
+                  aria-current={activeSection === link.id ? 'location' : undefined}
+                  className={`interactive-control border-b border-line py-3 text-left text-sm last:border-0 ${
+                    activeSection === link.id ? 'font-semibold text-accent' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {link.name}
+                </button>
+              ))}
             </div>
-          </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
