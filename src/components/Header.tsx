@@ -62,7 +62,7 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
           className="interactive-control font-display text-lg font-bold tracking-tight text-ink hover:text-accent"
           aria-label="Retour à l’accueil"
         >
-          DAMIENNE<span className="text-warm">.</span>
+          DAMIENNE<span className="text-warm"></span>
         </button>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:flex">

@@ -7,7 +7,8 @@
   --surface: #fffefa;
   --surface-strong: #eeece4;
   --ink: #1d303b;
-  --muted: #3f4a4e;
+  --copy: #171717;
+  --muted: #4a4a4a;
   --line: #dce1dc;
   --accent: #176b70;
   --accent-strong: #105359;
@@ -23,6 +24,7 @@
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
   --color-ink: var(--ink);
+  --color-copy: var(--copy);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
@@ -63,7 +65,7 @@
   }
 
   .section-title {
-    @apply font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-ink;
+    @apply font-display text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-ink;
   }
 
   .form-label {

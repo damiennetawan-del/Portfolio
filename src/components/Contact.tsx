@@ -27,7 +27,7 @@ export default function Contact() {
         <div>
           <p className="section-kicker">Contact</p>
           <h2 className="section-title mt-4 max-w-md">Parlons de ce que vous souhaitez construire.</h2>
-          <p className="mt-5 max-w-md text-base leading-7 text-muted">
+          <p className="mt-5 max-w-md text-base leading-7 text-copy">
             Recrutement, stage, collaboration freelance, projet numérique ou échange avec une communauté : je serai heureuse de vous lire.
           </p>
 
@@ -62,7 +62,7 @@ export default function Contact() {
 
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-8">
           <h3 className="font-display text-xl font-semibold text-ink">Écrire un message</h3>
-          <p className="mt-2 text-sm leading-6 text-muted">
+          <p className="mt-2 text-sm leading-6 text-copy">
             Le formulaire prépare un courriel dans votre application de messagerie. Vous pourrez le relire avant l’envoi.
           </p>
 

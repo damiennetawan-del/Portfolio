@@ -17,7 +17,7 @@ const slides = [
   {
     eyebrow: 'IUT de Parakou · Bénin',
     title: 'Étudiante en informatique de gestion',
-    description: 'Ma formation en informatique de gestion accompagne mon apprentissage du développement web et du backend.'
+    description: 'Formation qui accompagne mon apprentissage du développement web et du backend. Elle me prépare au métier d\'analyste-programmeur, capable d\'analyser les besoins, de concevoir et de développer des solutions informatiques adaptées. '
   }
 ];
 
@@ -31,7 +31,9 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
   };
 
   return (
-    <section id="home" className="relative flex min-h-[min(850px,100svh)] scroll-mt-24 items-center overflow-hidden border-b border-line pt-24">
+    <section id="home" className="relative isolate flex min-h-[min(900px,100svh)] scroll-mt-24 items-center overflow-hidden border-b border-line pt-24">
+      <div className="pointer-events-none absolute right-[-17rem] top-[8%] -z-10 hidden aspect-square w-[44rem] rounded-full border border-accent/10 lg:block" aria-hidden="true" />
+      <div className="pointer-events-none absolute right-[-7rem] top-[23%] -z-10 hidden aspect-square w-[29rem] rounded-full border border-warm/20 lg:block" aria-hidden="true" />
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-12">
         <div className="order-1 lg:order-1">
           <div className="mb-6 flex items-center gap-3">
@@ -50,7 +52,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
               >
                 <h1
                   aria-label={slide.title}
-                  className="max-w-3xl font-display text-[clamp(2.7rem,7vw,5.7rem)] font-semibold leading-[0.99] tracking-[-0.055em] text-ink"
+                  className="max-w-3xl font-display text-[clamp(2.9rem,7.2vw,6.1rem)] font-semibold leading-[0.96] tracking-[-0.06em] text-ink"
                 >
                   {slide.title.split(' ').map((word, index) => (
                     <motion.span
@@ -70,7 +72,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
                   ))}
                   {currentSlide === 0 && <span aria-hidden="true" className="text-accent">.</span>}
                 </h1>
-                <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+                <p className="mt-6 max-w-xl text-base leading-7 text-copy sm:text-lg sm:leading-8">
                   {slide.description}
                 </p>
               </motion.div>
@@ -126,7 +128,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
           </div>
         </div>
 
-        <div className="group order-2 mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:order-2">
+        <div className="group order-2 mx-auto w-full max-w-[360px] sm:max-w-[410px] lg:order-2 lg:max-w-[450px]">
           <div className="relative">
             <div className="absolute -bottom-3 -left-3 h-full w-full rounded-[11rem_11rem_1.5rem_1.5rem] border border-warm/40" aria-hidden="true" />
             <div className="relative overflow-hidden rounded-[11rem_11rem_1.5rem_1.5rem] bg-surface-strong">

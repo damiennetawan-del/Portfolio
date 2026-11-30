@@ -12,7 +12,7 @@ export default function About() {
         </div>
 
         <div>
-          <p className="max-w-3xl text-lg leading-8 text-ink sm:text-xl sm:leading-9">
+          <p className="max-w-3xl text-lg leading-8 text-copy sm:text-xl sm:leading-9">
             {PERSONAL_INFO.bio}
           </p>
 
