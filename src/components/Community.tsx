@@ -24,7 +24,7 @@ export default function Community() {
                 <article
                   tabIndex={0}
                   aria-label={`${experience.name} — ${experience.role}`}
-                  className="interactive-card accent-hover-card accent-hover-card--page relative h-full overflow-hidden rounded-2xl border p-6 sm:p-8"
+                  className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${(index % 6) + 1} relative h-full overflow-hidden rounded-2xl border p-6 sm:p-8`}
                 >
                   <span className="accent-hover-card__number absolute -right-2 -top-8 font-display text-[8rem] font-semibold leading-none tracking-[-0.08em]" aria-hidden="true">
                     0{index + 1}

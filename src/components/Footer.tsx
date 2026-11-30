@@ -20,7 +20,7 @@ export default function Footer({ onNavClick }: FooterProps) {
         <div className="grid gap-10 sm:grid-cols-[1.2fr_0.8fr]">
           <div>
             <a href="#home" onClick={(event) => { event.preventDefault(); onNavClick('home'); }} className="font-display text-xl font-semibold tracking-tight text-ink">
-              DAMIENNE<span className="text-warm">.</span>
+              DAMIENNE<span className="text-warm"></span>
             </a>
             <p className="mt-4 max-w-md text-sm leading-6 text-copy">
               Python/Django & WordPress Developer. Basée à Parakou, en formation et engagée dans les communautés du numérique.

@@ -67,7 +67,7 @@ export default function Projects() {
 
             return (
               <RevealItem key={project.id} className={featured ? 'md:col-span-12' : 'md:col-span-6'} delay={index * 0.08}>
-                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page group h-full overflow-hidden rounded-2xl border ${
+                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${((index + 3) % 6) + 1} group h-full overflow-hidden rounded-2xl border ${
                   featured ? 'md:grid md:grid-cols-[1.12fr_0.88fr]' : ''
                 }`}>
                   <div className={`relative overflow-hidden bg-accent-soft ${

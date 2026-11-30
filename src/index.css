@@ -85,9 +85,32 @@
   }
 
   .accent-hover-card {
-    background-color: var(--surface);
-    border-color: var(--line);
-    color: var(--ink);
+    --card-background: var(--surface);
+    --card-border: var(--line);
+    --card-foreground: var(--ink);
+    --card-meta: var(--muted);
+    --card-role: var(--accent);
+    --card-copy: var(--copy);
+    --card-number: rgb(23 107 112 / 8%);
+    --card-tag-background: var(--surface);
+    --card-tag-foreground: var(--muted);
+    --card-subpanel-background: var(--surface);
+    --card-subpanel-border: var(--line);
+    --card-hover-background: var(--accent);
+    --card-hover-border: var(--accent);
+    --card-hover-foreground: var(--ink);
+    --card-hover-meta: var(--muted);
+    --card-hover-role: var(--accent);
+    --card-hover-copy: var(--copy);
+    --card-hover-number: rgb(23 107 112 / 8%);
+    --card-hover-tag-background: var(--surface);
+    --card-hover-tag-foreground: var(--muted);
+    --card-hover-subpanel-background: var(--surface);
+    --card-hover-subpanel-border: var(--line);
+    --card-hover-tags-border: var(--card-hover-border);
+    background-color: var(--card-background);
+    border-color: var(--card-border);
+    color: var(--card-foreground);
     transition:
       background-color 420ms ease,
       border-color 420ms ease,
@@ -97,7 +120,70 @@
   }
 
   .accent-hover-card--page {
-    background-color: var(--page);
+    --card-background: var(--page);
+    --card-tag-background: var(--page);
+    --card-subpanel-background: var(--page);
+  }
+
+  .card-tone-1 {
+    --card-background: #e4f0ed;
+    --card-border: #cbded8;
+    --card-hover-background: #d7e9e3;
+    --card-hover-border: #bfd7cf;
+  }
+
+  .card-tone-2 {
+    --card-background: #e8eee5;
+    --card-border: #d1ddca;
+    --card-hover-background: #dce8d8;
+    --card-hover-border: #c6d8bf;
+  }
+
+  .card-tone-3 {
+    --card-background: #e5f0ef;
+    --card-border: #c9ddda;
+    --card-hover-background: #d6e8e5;
+    --card-hover-border: #bad5d0;
+  }
+
+  .card-tone-4 {
+    --card-background: #f0eee5;
+    --card-border: #ded9c8;
+    --card-hover-background: #e7e3d6;
+    --card-hover-border: #d6d0bc;
+  }
+
+  .card-tone-5 {
+    --card-background: #e8ece8;
+    --card-border: #d0d9d2;
+    --card-hover-background: #dce5de;
+    --card-hover-border: #c5d2c8;
+  }
+
+  .card-tone-6 {
+    --card-background: #176b70;
+    --card-border: #176b70;
+    --card-foreground: #fffefa;
+    --card-meta: rgb(255 255 255 / 76%);
+    --card-role: #c5e1d9;
+    --card-copy: rgb(255 255 255 / 90%);
+    --card-number: rgb(255 255 255 / 12%);
+    --card-tag-background: rgb(255 255 255 / 12%);
+    --card-tag-foreground: #fffefa;
+    --card-subpanel-background: rgb(255 255 255 / 8%);
+    --card-subpanel-border: rgb(255 255 255 / 30%);
+    --card-hover-background: #105359;
+    --card-hover-border: #105359;
+    --card-hover-foreground: #fffefa;
+    --card-hover-meta: rgb(255 255 255 / 80%);
+    --card-hover-role: #c5e1d9;
+    --card-hover-copy: rgb(255 255 255 / 92%);
+    --card-hover-number: rgb(255 255 255 / 14%);
+    --card-hover-tag-background: rgb(255 255 255 / 12%);
+    --card-hover-tag-foreground: #fffefa;
+    --card-hover-subpanel-background: rgb(255 255 255 / 8%);
+    --card-hover-subpanel-border: rgb(255 255 255 / 30%);
+    --card-hover-tags-border: rgb(255 255 255 / 35%);
   }
 
   .accent-hover-card__meta,
@@ -113,33 +199,58 @@
   }
 
   .accent-hover-card__meta {
-    color: var(--muted);
+    color: var(--card-meta);
   }
 
   .accent-hover-card__role {
-    color: var(--accent);
+    color: var(--card-role);
   }
 
   .accent-hover-card__copy {
-    color: var(--copy);
+    color: var(--card-copy);
   }
 
   .accent-hover-card__number {
-    color: rgb(23 107 112 / 8%);
+    color: var(--card-number);
   }
 
   .accent-hover-card__tag {
-    background-color: var(--surface);
-    color: var(--muted);
+    background-color: var(--card-tag-background);
+    color: var(--card-tag-foreground);
   }
 
   .accent-hover-card__subpanel {
-    border-color: var(--line);
-    background-color: var(--surface);
+    border-color: var(--card-subpanel-border);
+    background-color: var(--card-subpanel-background);
   }
 
   .interactive-control:active {
     transform: translateY(0) scale(0.98);
+  }
+
+  .accent-hover-card:focus-visible {
+    --card-background: var(--card-hover-background);
+    --card-border: var(--card-hover-border);
+    --card-foreground: var(--card-hover-foreground);
+    --card-meta: var(--card-hover-meta);
+    --card-role: var(--card-hover-role);
+    --card-copy: var(--card-hover-copy);
+    --card-number: var(--card-hover-number);
+    --card-tag-background: var(--card-hover-tag-background);
+    --card-tag-foreground: var(--card-hover-tag-foreground);
+    --card-subpanel-background: var(--card-hover-subpanel-background);
+    --card-subpanel-border: var(--card-hover-subpanel-border);
+    box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
+    outline-color: var(--accent);
+  }
+
+  .accent-hover-card:focus-visible .accent-hover-card__tags {
+    border-color: var(--card-hover-tags-border);
+  }
+
+  .accent-hover-card:focus-visible .accent-hover-card__button {
+    border-color: var(--card-hover-border);
+    color: var(--card-hover-foreground);
   }
 }
 
@@ -154,116 +265,29 @@
   }
 }
 
-.accent-hover-card:focus-visible {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: white;
-  box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
-  outline-color: var(--accent);
-}
-
-.accent-hover-card:focus-visible .accent-hover-card__meta,
-.accent-hover-card:focus-visible .accent-hover-card__copy {
-  color: rgb(255 255 255 / 88%);
-}
-
-.accent-hover-card:focus-visible .accent-hover-card__role {
-  color: var(--accent-soft);
-}
-
-.accent-hover-card:focus-visible .accent-hover-card__number {
-  color: rgb(255 255 255 / 12%);
-}
-
-.accent-hover-card:focus-visible .accent-hover-card__tag,
-.accent-hover-card:focus-visible .accent-hover-card__subpanel {
-  border-color: rgb(255 255 255 / 24%);
-  background-color: rgb(255 255 255 / 10%);
-  color: white;
-}
-
-.accent-hover-card:focus-visible .accent-hover-card__tags {
-  border-color: rgb(255 255 255 / 35%);
-}
-
-.accent-hover-card:focus-visible .accent-hover-card__button {
-  border-color: rgb(255 255 255 / 55%);
-  color: white;
-}
-
 @media (hover: hover) {
   .accent-hover-card:hover {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: white;
+    --card-background: var(--card-hover-background);
+    --card-border: var(--card-hover-border);
+    --card-foreground: var(--card-hover-foreground);
+    --card-meta: var(--card-hover-meta);
+    --card-role: var(--card-hover-role);
+    --card-copy: var(--card-hover-copy);
+    --card-number: var(--card-hover-number);
+    --card-tag-background: var(--card-hover-tag-background);
+    --card-tag-foreground: var(--card-hover-tag-foreground);
+    --card-subpanel-background: var(--card-hover-subpanel-background);
+    --card-subpanel-border: var(--card-hover-subpanel-border);
     box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
   }
 
-  .accent-hover-card:hover .accent-hover-card__meta,
-  .accent-hover-card:hover .accent-hover-card__copy {
-    color: rgb(255 255 255 / 88%);
-  }
-
-  .accent-hover-card:hover .accent-hover-card__role {
-    color: var(--accent-soft);
-  }
-
-  .accent-hover-card:hover .accent-hover-card__number {
-    color: rgb(255 255 255 / 12%);
-  }
-
-  .accent-hover-card:hover .accent-hover-card__tag,
-  .accent-hover-card:hover .accent-hover-card__subpanel {
-    border-color: rgb(255 255 255 / 24%);
-    background-color: rgb(255 255 255 / 10%);
-    color: white;
-  }
-
   .accent-hover-card:hover .accent-hover-card__tags {
-    border-color: rgb(255 255 255 / 35%);
+    border-color: var(--card-hover-tags-border);
   }
 
   .accent-hover-card:hover .accent-hover-card__button {
-    border-color: rgb(255 255 255 / 55%);
-    color: white;
-  }
-}
-
-@media (hover: none) {
-  .accent-hover-card:active {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: white;
-    box-shadow: 0 8px 20px rgb(29 48 59 / 12%);
-  }
-
-  .accent-hover-card:active .accent-hover-card__meta,
-  .accent-hover-card:active .accent-hover-card__copy {
-    color: rgb(255 255 255 / 88%);
-  }
-
-  .accent-hover-card:active .accent-hover-card__role {
-    color: var(--accent-soft);
-  }
-
-  .accent-hover-card:active .accent-hover-card__number {
-    color: rgb(255 255 255 / 12%);
-  }
-
-  .accent-hover-card:active .accent-hover-card__tag,
-  .accent-hover-card:active .accent-hover-card__subpanel {
-    border-color: rgb(255 255 255 / 24%);
-    background-color: rgb(255 255 255 / 10%);
-    color: white;
-  }
-
-  .accent-hover-card:active .accent-hover-card__tags {
-    border-color: rgb(255 255 255 / 35%);
-  }
-
-  .accent-hover-card:active .accent-hover-card__button {
-    border-color: rgb(255 255 255 / 55%);
-    color: white;
+    border-color: var(--card-hover-border);
+    color: var(--card-hover-foreground);
   }
 }
 

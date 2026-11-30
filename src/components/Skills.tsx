@@ -29,7 +29,7 @@ export default function Skills() {
                 <RevealItem key={skill.name} delay={index * 0.07}>
                   <article
                     tabIndex={0}
-                    className="interactive-card accent-hover-card relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-2xl border p-5"
+                    className={`interactive-card accent-hover-card card-tone-${((index + 2) % 6) + 1} relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-2xl border p-5`}
                   >
                     <span className="accent-hover-card__meta font-mono text-[10px]" aria-hidden="true">
                       0{index + 1}
@@ -56,7 +56,7 @@ export default function Skills() {
                 <RevealItem key={skill.name} delay={index * 0.05}>
                   <article
                     tabIndex={0}
-                    className="accent-hover-card accent-hover-card--page grid gap-1 rounded-xl border px-4 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4"
+                    className={`accent-hover-card accent-hover-card--page card-tone-${((index + 4) % 6) + 1} grid gap-1 rounded-xl border px-4 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4`}
                   >
                     <h4 className="font-display text-base font-semibold">
                       {skill.name}
