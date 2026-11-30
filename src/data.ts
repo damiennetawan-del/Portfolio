@@ -19,6 +19,7 @@ export const PERSONAL_INFO = {
   email: 'damiennetawan@gmail.com',
   profileImage,
   cvUrl,
+  githubUrl: 'https://github.com/damiennetawan-del',
   linkedinUrl: 'https://www.linkedin.com/in/damienne-tawan-781214359?utm_source=share_via&utm_content=profile&utm_medium=member_android'
 };
 

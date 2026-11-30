@@ -27,15 +27,16 @@ export default function Skills() {
             <div className="grid gap-3 sm:grid-cols-3">
               {specialties.map((skill, index) => (
                 <RevealItem key={skill.name} delay={index * 0.07}>
-                  <article className={`interactive-card group relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-2xl border p-5 transition-colors hover:border-accent/50 ${
-                    index === 0 ? 'border-accent bg-accent text-white' : 'border-line bg-surface text-ink'
-                  }`}>
-                    <span className={`font-mono text-[10px] ${index === 0 ? 'text-white/60' : 'text-muted'}`} aria-hidden="true">
+                  <article
+                    tabIndex={0}
+                    className="interactive-card accent-hover-card relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-2xl border p-5"
+                  >
+                    <span className="accent-hover-card__meta font-mono text-[10px]" aria-hidden="true">
                       0{index + 1}
                     </span>
                     <div className="relative mt-8">
                       <h4 className="font-display text-lg font-semibold">{skill.name}</h4>
-                      <p className={`mt-2 text-sm leading-5 ${index === 0 ? 'text-white/85' : 'text-copy'}`}>
+                      <p className="accent-hover-card__copy mt-2 text-sm leading-5">
                         {skill.description}
                       </p>
                     </div>
@@ -50,14 +51,17 @@ export default function Skills() {
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Technologies complémentaires</h3>
               <span className="font-mono text-[10px] text-muted">04 — 07</span>
             </div>
-            <div className="divide-y divide-line border-y border-line">
+            <div className="grid gap-2">
               {additionalSkills.map((skill, index) => (
                 <RevealItem key={skill.name} delay={index * 0.05}>
-                  <article className="group grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                    <h4 className="font-display text-base font-semibold text-ink transition-colors group-hover:text-accent">
+                  <article
+                    tabIndex={0}
+                    className="accent-hover-card accent-hover-card--page grid gap-1 rounded-xl border px-4 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4"
+                  >
+                    <h4 className="font-display text-base font-semibold">
                       {skill.name}
                     </h4>
-                    <p className="text-sm leading-6 text-copy">{skill.description}</p>
+                    <p className="accent-hover-card__copy text-sm leading-6">{skill.description}</p>
                   </article>
                 </RevealItem>
               ))}

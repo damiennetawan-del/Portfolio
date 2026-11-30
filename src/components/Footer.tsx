@@ -32,9 +32,9 @@ export default function Footer({ onNavClick }: FooterProps) {
               <a href={`mailto:${PERSONAL_INFO.email}`} className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent">
                 <Mail size={15} aria-hidden="true" /> E-mail
               </a>
-              <span className="inline-flex items-center gap-1.5 text-sm text-muted" aria-label="Lien GitHub à renseigner">
-                <Github size={15} aria-hidden="true" /> GitHub · à ajouter
-              </span>
+              <a href={PERSONAL_INFO.githubUrl} target="_blank" rel="noreferrer" className="interactive-control inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
+                <Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
             </div>
           </div>
 

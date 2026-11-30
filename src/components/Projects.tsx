@@ -67,7 +67,7 @@ export default function Projects() {
 
             return (
               <RevealItem key={project.id} className={featured ? 'md:col-span-12' : 'md:col-span-6'} delay={index * 0.08}>
-                <article className={`interactive-card group h-full overflow-hidden rounded-2xl border border-line bg-page hover:border-accent/40 ${
+                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page group h-full overflow-hidden rounded-2xl border ${
                   featured ? 'md:grid md:grid-cols-[1.12fr_0.88fr]' : ''
                 }`}>
                   <div className={`relative overflow-hidden bg-accent-soft ${
@@ -94,27 +94,27 @@ export default function Projects() {
 
                   <div className={`flex flex-col justify-center p-6 sm:p-8 ${featured ? 'lg:p-10' : ''}`}>
                     <div className="mb-5 flex items-center justify-between gap-4">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      <span className="accent-hover-card__meta font-mono text-[10px] uppercase tracking-[0.14em]">
                         Projet · 0{index + 1}
                       </span>
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="interactive-control inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-line px-4 text-xs font-semibold text-ink hover:border-accent hover:text-accent"
+                        className="accent-hover-card__button interactive-control inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-line px-4 text-xs font-semibold text-ink hover:border-accent hover:text-accent"
                         aria-label={`Détails du projet ${project.title}`}
                       >
                         Détails <ArrowDownRight size={14} aria-hidden="true" />
                       </button>
                     </div>
-                    <h3 className={`font-display font-semibold tracking-tight text-ink ${
+                    <h3 className={`font-display font-semibold tracking-tight ${
                       featured ? 'text-2xl sm:text-3xl' : 'text-xl'
                     }`}>
                       {project.title}
                     </h3>
-                    <p className="mt-4 max-w-xl text-sm leading-6 text-copy">{project.description}</p>
-                    <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
+                    <p className="accent-hover-card__copy mt-4 max-w-xl text-sm leading-6">{project.description}</p>
+                    <div className="accent-hover-card__tags mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
                       {project.tech.map((technology) => (
-                        <span key={technology} className="rounded-full bg-surface px-3 py-1 text-[11px] text-muted">
+                        <span key={technology} className="accent-hover-card__tag rounded-full px-3 py-1 text-[11px]">
                           {technology}
                         </span>
                       ))}

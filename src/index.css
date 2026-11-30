@@ -84,6 +84,60 @@
     @apply transition-[border-color,background-color,transform,box-shadow] duration-500 ease-out;
   }
 
+  .accent-hover-card {
+    background-color: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+    transition:
+      background-color 420ms ease,
+      border-color 420ms ease,
+      color 420ms ease,
+      box-shadow 420ms ease,
+      transform 420ms ease;
+  }
+
+  .accent-hover-card--page {
+    background-color: var(--page);
+  }
+
+  .accent-hover-card__meta,
+  .accent-hover-card__role,
+  .accent-hover-card__copy,
+  .accent-hover-card__number,
+  .accent-hover-card__tag,
+  .accent-hover-card__subpanel {
+    transition:
+      background-color 420ms ease,
+      border-color 420ms ease,
+      color 420ms ease;
+  }
+
+  .accent-hover-card__meta {
+    color: var(--muted);
+  }
+
+  .accent-hover-card__role {
+    color: var(--accent);
+  }
+
+  .accent-hover-card__copy {
+    color: var(--copy);
+  }
+
+  .accent-hover-card__number {
+    color: rgb(23 107 112 / 8%);
+  }
+
+  .accent-hover-card__tag {
+    background-color: var(--surface);
+    color: var(--muted);
+  }
+
+  .accent-hover-card__subpanel {
+    border-color: var(--line);
+    background-color: var(--surface);
+  }
+
   .interactive-control:active {
     transform: translateY(0) scale(0.98);
   }
@@ -97,6 +151,119 @@
 
   .interactive-control:hover {
     transform: translateY(-1px);
+  }
+}
+
+.accent-hover-card:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
+  outline-color: var(--accent);
+}
+
+.accent-hover-card:focus-visible .accent-hover-card__meta,
+.accent-hover-card:focus-visible .accent-hover-card__copy {
+  color: rgb(255 255 255 / 88%);
+}
+
+.accent-hover-card:focus-visible .accent-hover-card__role {
+  color: var(--accent-soft);
+}
+
+.accent-hover-card:focus-visible .accent-hover-card__number {
+  color: rgb(255 255 255 / 12%);
+}
+
+.accent-hover-card:focus-visible .accent-hover-card__tag,
+.accent-hover-card:focus-visible .accent-hover-card__subpanel {
+  border-color: rgb(255 255 255 / 24%);
+  background-color: rgb(255 255 255 / 10%);
+  color: white;
+}
+
+.accent-hover-card:focus-visible .accent-hover-card__tags {
+  border-color: rgb(255 255 255 / 35%);
+}
+
+.accent-hover-card:focus-visible .accent-hover-card__button {
+  border-color: rgb(255 255 255 / 55%);
+  color: white;
+}
+
+@media (hover: hover) {
+  .accent-hover-card:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
+  }
+
+  .accent-hover-card:hover .accent-hover-card__meta,
+  .accent-hover-card:hover .accent-hover-card__copy {
+    color: rgb(255 255 255 / 88%);
+  }
+
+  .accent-hover-card:hover .accent-hover-card__role {
+    color: var(--accent-soft);
+  }
+
+  .accent-hover-card:hover .accent-hover-card__number {
+    color: rgb(255 255 255 / 12%);
+  }
+
+  .accent-hover-card:hover .accent-hover-card__tag,
+  .accent-hover-card:hover .accent-hover-card__subpanel {
+    border-color: rgb(255 255 255 / 24%);
+    background-color: rgb(255 255 255 / 10%);
+    color: white;
+  }
+
+  .accent-hover-card:hover .accent-hover-card__tags {
+    border-color: rgb(255 255 255 / 35%);
+  }
+
+  .accent-hover-card:hover .accent-hover-card__button {
+    border-color: rgb(255 255 255 / 55%);
+    color: white;
+  }
+}
+
+@media (hover: none) {
+  .accent-hover-card:active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 8px 20px rgb(29 48 59 / 12%);
+  }
+
+  .accent-hover-card:active .accent-hover-card__meta,
+  .accent-hover-card:active .accent-hover-card__copy {
+    color: rgb(255 255 255 / 88%);
+  }
+
+  .accent-hover-card:active .accent-hover-card__role {
+    color: var(--accent-soft);
+  }
+
+  .accent-hover-card:active .accent-hover-card__number {
+    color: rgb(255 255 255 / 12%);
+  }
+
+  .accent-hover-card:active .accent-hover-card__tag,
+  .accent-hover-card:active .accent-hover-card__subpanel {
+    border-color: rgb(255 255 255 / 24%);
+    background-color: rgb(255 255 255 / 10%);
+    color: white;
+  }
+
+  .accent-hover-card:active .accent-hover-card__tags {
+    border-color: rgb(255 255 255 / 35%);
+  }
+
+  .accent-hover-card:active .accent-hover-card__button {
+    border-color: rgb(255 255 255 / 55%);
+    color: white;
   }
 }
 
@@ -115,7 +282,8 @@
   }
 
   .interactive-card,
-  .interactive-control {
+  .interactive-control,
+  .accent-hover-card {
     transform: none;
     box-shadow: none;
   }

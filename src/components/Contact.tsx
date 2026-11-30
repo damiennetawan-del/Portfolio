@@ -47,9 +47,14 @@ export default function Contact() {
             >
               <Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
             </a>
-            <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-dashed border-line px-4 text-sm text-muted" aria-label="Lien GitHub à renseigner">
-              <Github size={15} aria-hidden="true" /> GitHub · lien à ajouter
-            </span>
+            <a
+              href={PERSONAL_INFO.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="interactive-control inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-ink hover:border-accent hover:text-accent"
+            >
+              <Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
             <a
               href={PERSONAL_INFO.cvUrl}
               download
