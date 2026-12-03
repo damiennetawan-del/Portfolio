@@ -132,7 +132,7 @@ export const COMMUNITY_EXPERIENCES: CommunityExperience[] = [
     id: 'isoc',
     name: 'ISOC Bénin',
     role: 'Point focal universitaire',
-    description: 'Relais entre l’Université de Parakou et ISOC Bénin. Promouvoir les initiatives de l\'organisation, de sensibiliser et de mobiliser les étudiants autour des enjeux liés à Internet, à son développement et à sa gouvernance.'
+    description: 'Relais entre l’Université de Parakou et ISOC Bénin. J\'ai suivi des formations d\'initiation à Internet, aux réseaux. Promouvoir les initiatives de l\'organisation, de sensibiliser et de mobiliser les étudiants autour des enjeux liés à Internet, à son développement et à sa gouvernance.'
   },
   {
     id: 'dextrem',
