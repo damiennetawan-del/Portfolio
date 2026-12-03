@@ -3,12 +3,12 @@ import Reveal from './Reveal';
 
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
+    <section id="services" className="section-sage scroll-mt-24 border-b border-line py-20 sm:py-28">
       <Reveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
           <div>
             <p className="section-kicker">Services</p>
-            <h2 className="section-title mt-4 max-w-sm">Créer, développer, faire évoluer.</h2>
+            <h2 className="section-title mt-4 max-w-sm">Créer, développer, <span className="text-accent">faire évoluer.</span></h2>
           </div>
           <p className="max-w-xl pb-1 text-base leading-7 text-copy">
             Pour un premier site, une application ou une amélioration ciblée de votre solution existante.

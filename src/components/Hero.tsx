@@ -33,7 +33,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
   return (
     <section id="home" className="hero-surface relative isolate flex min-h-[min(900px,100svh)] scroll-mt-24 items-center overflow-hidden border-b border-line pt-24">
       <div className="pointer-events-none absolute right-[-17rem] top-[8%] -z-10 hidden aspect-square w-[44rem] rounded-full border border-accent/15 lg:block" aria-hidden="true" />
-      <div className="pointer-events-none absolute right-[-7rem] top-[23%] -z-10 hidden aspect-square w-[29rem] rounded-full border border-warm/20 lg:block" aria-hidden="true" />
+      <div className="pointer-events-none absolute right-[-7rem] top-[23%] -z-10 hidden aspect-square w-[29rem] rounded-full border border-accent/20 lg:block" aria-hidden="true" />
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-10 sm:px-8 sm:py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.85fr)] lg:gap-20 lg:px-12 lg:py-16">
         <div className="order-1 lg:order-1">
           <div className="mb-6 sm:mb-8">
@@ -86,7 +86,7 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
             <button
               type="button"
               onClick={onProjectsClick}
-              className="interactive-control inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-[0_14px_30px_-16px_rgba(23,107,112,0.8)] hover:bg-accent-strong"
+              className="interactive-control inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-[0_14px_30px_-16px_rgba(19,122,114,0.55)] hover:bg-accent-strong"
             >
               Voir les projets <ArrowDownRight size={16} aria-hidden="true" />
             </button>
@@ -128,8 +128,8 @@ export default function Hero({ onContactClick, onProjectsClick }: HeroProps) {
 
         <div className="group order-2 mx-auto w-full max-w-[320px] sm:max-w-[390px] lg:order-2 lg:max-w-[450px]">
           <div className="relative">
-            <div className="absolute -bottom-3 -left-3 h-full w-full rounded-[11rem_11rem_1.5rem_1.5rem] border border-warm/35" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[11rem_11rem_1.5rem_1.5rem] bg-surface-strong shadow-[0_35px_80px_-46px_rgba(29,48,59,0.55)]">
+            <div className="absolute -bottom-3 -left-3 h-full w-full rounded-[11rem_11rem_1.5rem_1.5rem] border border-accent/35" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[11rem_11rem_1.5rem_1.5rem] bg-surface-strong shadow-[0_35px_80px_-46px_rgba(23,51,58,0.55)]">
               <img
                 src={PERSONAL_INFO.profileImage}
                 alt={`Portrait de ${PERSONAL_INFO.name}`}

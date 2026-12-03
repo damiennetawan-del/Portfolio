@@ -3,17 +3,18 @@
 
 :root {
   color-scheme: light;
-  --page: #f6f5f0;
-  --surface: #fffefa;
-  --surface-strong: #ecefe9;
-  --ink: #1d303b;
-  --copy: #26363b;
-  --muted: #536168;
-  --line: #d8dfda;
-  --accent: #176b70;
-  --accent-strong: #105359;
-  --accent-soft: #e2efeb;
-  --warm: #8b5a3a;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #eaf3f0;
+  --ink: #17333a;
+  --copy: #344e50;
+  --muted: #597174;
+  --line: #d5e3e1;
+  --accent: #137a72;
+  --accent-strong: #0d514d;
+  --accent-soft: #e4f3ef;
+  --turquoise: #43b8aa;
+  --deep-teal: #0d514d;
 }
 
 @theme inline {
@@ -30,7 +31,7 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
-  --color-warm: var(--warm);
+  --color-turquoise: var(--turquoise);
 }
 
 @layer base {
@@ -63,12 +64,39 @@
 @layer components {
   .hero-surface {
     background-color: var(--page);
-    background-image: radial-gradient(ellipse at 75% 46%, rgb(23 107 112 / 8%), transparent 34%);
+    background-image:
+      radial-gradient(ellipse at 82% 32%, rgb(19 122 114 / 12%), transparent 34%),
+      linear-gradient(125deg, #ffffff 0%, #ffffff 62%, #eff8f5 100%);
   }
 
   .contact-panel {
     background-color: var(--surface);
-    background-image: linear-gradient(135deg, rgb(23 107 112 / 4%), transparent 46%);
+    background-image: linear-gradient(145deg, #ffffff 48%, #eff8f5 100%);
+  }
+
+  .section-sage {
+    background-color: #f1f6f0;
+  }
+
+  .section-mist {
+    background-color: #edf7f5;
+  }
+
+  .section-dark {
+    border-color: #286b65;
+    background-color: var(--deep-teal);
+  }
+
+  .section-dark .section-title {
+    color: #ffffff;
+  }
+
+  .section-dark .section-kicker {
+    color: #8ad8cd;
+  }
+
+  .section-dark .text-copy {
+    color: #d6e9e6;
   }
 
   .section-kicker {
@@ -93,7 +121,7 @@
 
   .interactive-card {
     @apply transition-[border-color,background-color,transform,box-shadow] duration-300 ease-out;
-    box-shadow: 0 1px 2px rgb(29 48 59 / 3%);
+    box-shadow: 0 1px 2px rgb(23 51 58 / 3%);
   }
 
   .accent-hover-card {
@@ -107,8 +135,8 @@
     --card-tag-foreground: var(--muted);
     --card-subpanel-background: var(--surface);
     --card-subpanel-border: var(--line);
-    --card-hover-background: color-mix(in srgb, var(--card-background) 88%, var(--accent) 12%);
-    --card-hover-border: color-mix(in srgb, var(--card-border) 70%, var(--accent) 30%);
+    --card-hover-background: #e4f3ef;
+    --card-hover-border: #9dcfc5;
     --card-hover-foreground: var(--card-foreground);
     --card-hover-meta: var(--card-meta);
     --card-hover-role: var(--card-role);
@@ -120,6 +148,7 @@
     --card-hover-tags-border: var(--card-hover-border);
     background-color: var(--card-background);
     border-color: var(--card-border);
+    border-top: 3px solid var(--card-accent, var(--accent));
     color: var(--card-foreground);
     transition:
       background-color 340ms ease,
@@ -135,63 +164,40 @@
     --card-subpanel-background: var(--page);
   }
 
-  .card-tone-1 {
-    --card-background: #e4f0ed;
-    --card-border: #cbded8;
-    --card-hover-background: #d7e9e3;
-    --card-hover-border: #bfd7cf;
+  .card-tone-lagoon {
+    --card-background: #e5f3f0;
+    --card-border: #c9e2dc;
+    --card-accent: #218c80;
+    --card-role: #16756d;
+    --card-hover-background: #d9eee9;
+    --card-hover-border: #a9d2c8;
   }
 
-  .card-tone-2 {
-    --card-background: #e8eee5;
-    --card-border: #d1ddca;
-    --card-hover-background: #dce8d8;
-    --card-hover-border: #c6d8bf;
+  .card-tone-sage {
+    --card-background: #eff5eb;
+    --card-border: #d8e5d2;
+    --card-accent: #809d77;
+    --card-role: #55714f;
+    --card-hover-background: #e5efdf;
+    --card-hover-border: #c2d6b8;
   }
 
-  .card-tone-3 {
-    --card-background: #e5f0ef;
-    --card-border: #c9ddda;
-    --card-hover-background: #d6e8e5;
-    --card-hover-border: #bad5d0;
+  .card-tone-mist {
+    --card-background: #eaf3f5;
+    --card-border: #d0e1e4;
+    --card-accent: #4d9295;
+    --card-role: #356f73;
+    --card-hover-background: #deedef;
+    --card-hover-border: #b2d0d2;
   }
 
-  .card-tone-4 {
-    --card-background: #f0eee5;
-    --card-border: #ded9c8;
-    --card-hover-background: #e7e3d6;
-    --card-hover-border: #d6d0bc;
-  }
-
-  .card-tone-5 {
-    --card-background: #e8ece8;
-    --card-border: #d0d9d2;
-    --card-hover-background: #dce5de;
-    --card-hover-border: #c5d2c8;
-  }
-
-  .card-tone-6 {
-    --card-background: #176b70;
-    --card-border: #176b70;
-    --card-foreground: #fffefa;
-    --card-meta: rgb(255 255 255 / 76%);
-    --card-role: #c5e1d9;
-    --card-copy: rgb(255 255 255 / 90%);
-    --card-tag-background: rgb(255 255 255 / 12%);
-    --card-tag-foreground: #fffefa;
-    --card-subpanel-background: rgb(255 255 255 / 8%);
-    --card-subpanel-border: rgb(255 255 255 / 30%);
-    --card-hover-background: #105359;
-    --card-hover-border: #105359;
-    --card-hover-foreground: #fffefa;
-    --card-hover-meta: rgb(255 255 255 / 80%);
-    --card-hover-role: #c5e1d9;
-    --card-hover-copy: rgb(255 255 255 / 92%);
-    --card-hover-tag-background: rgb(255 255 255 / 12%);
-    --card-hover-tag-foreground: #fffefa;
-    --card-hover-subpanel-background: rgb(255 255 255 / 8%);
-    --card-hover-subpanel-border: rgb(255 255 255 / 30%);
-    --card-hover-tags-border: rgb(255 255 255 / 35%);
+  .card-tone-turquoise {
+    --card-background: #e8f6f5;
+    --card-border: #cce8e5;
+    --card-accent: #43a99f;
+    --card-role: #177d75;
+    --card-hover-background: #daf0ed;
+    --card-hover-border: #a8d7d1;
   }
 
   .accent-hover-card__meta,
@@ -242,19 +248,13 @@
     --card-tag-foreground: var(--card-hover-tag-foreground);
     --card-subpanel-background: var(--card-hover-subpanel-background);
     --card-subpanel-border: var(--card-hover-subpanel-border);
-    box-shadow: 0 0 0 4px rgb(23 107 112 / 12%), 0 18px 38px rgb(29 48 59 / 10%);
+    box-shadow: 0 0 0 4px rgb(19 122 114 / 16%), 0 18px 38px rgb(23 51 58 / 14%);
     outline-color: var(--accent);
   }
 
   .accent-hover-card:active {
     --card-background: var(--card-hover-background);
     --card-border: var(--card-hover-border);
-  }
-
-  @media (max-width: 640px) {
-    .hero-surface {
-      background-image: radial-gradient(ellipse at 62% 70%, rgb(23 107 112 / 6%), transparent 40%);
-    }
   }
 
   .accent-hover-card:focus-visible .accent-hover-card__tags {
@@ -270,7 +270,7 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .interactive-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 46px rgb(29 48 59 / 9%);
+    box-shadow: 0 20px 46px rgb(23 51 58 / 9%);
   }
 
   .interactive-control:hover {
@@ -290,7 +290,7 @@
     --card-tag-foreground: var(--card-hover-tag-foreground);
     --card-subpanel-background: var(--card-hover-subpanel-background);
     --card-subpanel-border: var(--card-hover-subpanel-border);
-    box-shadow: 0 20px 46px rgb(29 48 59 / 11%);
+    box-shadow: 0 20px 46px rgb(23 51 58 / 11%);
   }
 
   .accent-hover-card:hover .accent-hover-card__tags {
@@ -336,7 +336,7 @@
 ::-webkit-scrollbar-thumb {
   border: 2px solid var(--page);
   border-radius: 999px;
-  background: #b6c1bc;
+  background: #a7c8c0;
 }
 
 ::-webkit-scrollbar-thumb:hover {

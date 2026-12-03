@@ -5,6 +5,8 @@ import { PROJECTS } from '../data';
 import { Project } from '../types';
 import Reveal, { RevealItem } from './Reveal';
 
+const cardTones = ['card-tone-lagoon', 'card-tone-sage', 'card-tone-mist'];
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -54,7 +56,7 @@ export default function Projects() {
         <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
           <div>
             <p className="section-kicker">Projets</p>
-            <h2 className="section-title mt-4 max-w-sm">Des idées mises à l’épreuve.</h2>
+            <h2 className="section-title mt-4 max-w-sm">Des idées <span className="text-accent">mises à l’épreuve.</span></h2>
           </div>
           <p className="max-w-xl pb-1 text-base leading-7 text-copy">
             Des projets web.
@@ -67,7 +69,7 @@ export default function Projects() {
 
             return (
               <RevealItem key={project.id} className={featured ? 'md:col-span-12' : 'md:col-span-6'} delay={index * 0.08}>
-                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${((index + 3) % 6) + 1} group h-full overflow-hidden rounded-3xl border ${
+                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page group h-full overflow-hidden rounded-3xl border ${cardTones[index % cardTones.length]} ${
                   featured ? 'md:grid md:grid-cols-[1.12fr_0.88fr]' : ''
                 }`}>
                   <div className={`relative overflow-hidden bg-accent-soft ${

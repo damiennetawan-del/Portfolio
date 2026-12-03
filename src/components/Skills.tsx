@@ -1,17 +1,19 @@
 import { SKILLS } from '../data';
 import Reveal, { RevealItem } from './Reveal';
 
+const cardTones = ['card-tone-lagoon', 'card-tone-sage', 'card-tone-mist'];
+
 export default function Skills() {
   const specialties = SKILLS.filter((skill) => skill.category === 'specialty');
   const additionalSkills = SKILLS.filter((skill) => skill.category === 'additional');
 
   return (
-    <section id="skills" className="scroll-mt-24 border-b border-line py-20 sm:py-28">
+    <section id="skills" className="section-mist scroll-mt-24 border-b border-line py-20 sm:py-28">
       <Reveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
           <div>
             <p className="section-kicker">Compétences</p>
-            <h2 className="section-title mt-4 max-w-sm">Mes outils, selon le projet.</h2>
+            <h2 className="section-title mt-4 max-w-sm">Mes <span className="text-accent">outils</span>, selon le projet.</h2>
           </div>
           <p className="max-w-xl pb-1 text-base leading-7 text-copy">
             Un socle principal en Python, Django et WordPress, complété par des technologies frontend et backend.
@@ -28,7 +30,7 @@ export default function Skills() {
                 <RevealItem key={skill.name} delay={index * 0.07}>
                   <article
                     tabIndex={0}
-                    className={`interactive-card accent-hover-card card-tone-${((index + 2) % 6) + 1} flex h-full min-h-48 flex-col justify-end overflow-hidden rounded-3xl border p-6`}
+                    className={`interactive-card accent-hover-card flex h-full min-h-48 flex-col justify-end overflow-hidden rounded-3xl border p-6 ${cardTones[index % cardTones.length]}`}
                   >
                     <div>
                       <h4 className="font-display text-lg font-semibold tracking-[-0.03em]">{skill.name}</h4>
@@ -51,7 +53,7 @@ export default function Skills() {
                 <RevealItem key={skill.name} delay={index * 0.05}>
                   <article
                     tabIndex={0}
-                    className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${((index + 4) % 6) + 1} grid gap-1 rounded-2xl border px-5 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4`}
+                    className={`interactive-card accent-hover-card accent-hover-card--page grid gap-1 rounded-2xl border px-5 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4 ${cardTones[index % cardTones.length]}`}
                   >
                     <h4 className="font-display text-base font-semibold">
                       {skill.name}

@@ -1,14 +1,16 @@
 import { COMMUNITY_EXPERIENCES } from '../data';
 import Reveal, { RevealItem } from './Reveal';
 
+const cardTones = ['card-tone-lagoon', 'card-tone-sage', 'card-tone-mist', 'card-tone-turquoise'];
+
 export default function Community() {
   return (
-    <section id="community" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
+    <section id="community" className="section-dark scroll-mt-24 border-b border-line py-20 sm:py-28">
       <Reveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:items-end">
           <div>
             <p className="section-kicker">Engagements</p>
-            <h2 className="section-title mt-4 max-w-md">Des engagements au-delà du code.</h2>
+            <h2 className="section-title mt-4 max-w-md">Des engagements <span className="text-turquoise">au-delà du code.</span></h2>
           </div>
           <p className="max-w-[58ch] pb-1 text-base leading-7 text-copy">
             Mes communautés sont des espaces de partage, d’apprentissage et de contribution.
@@ -24,7 +26,7 @@ export default function Community() {
                 <article
                   tabIndex={0}
                   aria-label={`${experience.name} — ${experience.role}`}
-                  className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${(index % 6) + 1} relative h-full overflow-hidden rounded-3xl border p-7 sm:p-9`}
+                  className={`interactive-card accent-hover-card relative h-full overflow-hidden rounded-3xl border p-7 sm:p-9 ${cardTones[index % cardTones.length]}`}
                 >
                   <div>
                     <p className="accent-hover-card__meta font-mono text-[10px] uppercase tracking-[0.16em]">

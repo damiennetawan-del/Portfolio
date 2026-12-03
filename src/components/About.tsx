@@ -18,7 +18,7 @@ export default function About() {
 
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
             <span className="text-sm font-medium text-ink">{PERSONAL_INFO.subRole}</span>
-            <span className="hidden h-1 w-1 rounded-full bg-warm sm:block" aria-hidden="true" />
+            <span className="hidden h-1 w-1 rounded-full bg-accent sm:block" aria-hidden="true" />
             <span className="text-sm text-muted">{PERSONAL_INFO.address}</span>
           </div>
 
