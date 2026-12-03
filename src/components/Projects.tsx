@@ -61,13 +61,13 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-12">
+        <div className="mt-12 grid gap-6 sm:mt-14 md:grid-cols-12">
           {PROJECTS.map((project, index) => {
             const featured = index === 0;
 
             return (
               <RevealItem key={project.id} className={featured ? 'md:col-span-12' : 'md:col-span-6'} delay={index * 0.08}>
-                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${((index + 3) % 6) + 1} group h-full overflow-hidden rounded-2xl border ${
+                <article tabIndex={0} className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${((index + 3) % 6) + 1} group h-full overflow-hidden rounded-3xl border ${
                   featured ? 'md:grid md:grid-cols-[1.12fr_0.88fr]' : ''
                 }`}>
                   <div className={`relative overflow-hidden bg-accent-soft ${
@@ -87,15 +87,15 @@ export default function Projects() {
                         <span className="font-mono text-[11px] uppercase tracking-[0.18em]">Numérique solidaire</span>
                       </div>
                     )}
-                    <span className="absolute left-5 top-5 rounded-full bg-page/90 px-3 py-1.5 text-[11px] font-semibold text-accent backdrop-blur">
+                    <span className="absolute left-5 top-5 rounded-full border border-white/40 bg-page/90 px-3 py-1.5 text-[11px] font-semibold text-accent shadow-sm backdrop-blur-md">
                       {project.category}
                     </span>
                   </div>
 
-                  <div className={`flex flex-col justify-center p-6 sm:p-8 ${featured ? 'lg:p-10' : ''}`}>
+                  <div className={`flex flex-col justify-center p-6 sm:p-9 ${featured ? 'lg:p-11' : ''}`}>
                     <div className="mb-5 flex items-center justify-between gap-4">
-                      <span className="accent-hover-card__meta font-mono text-[10px] uppercase tracking-[0.14em]">
-                        Projet · 0{index + 1}
+                      <span className="accent-hover-card__meta font-mono text-[10px] font-medium uppercase tracking-[0.17em]">
+                        Projet
                       </span>
                       <button
                         type="button"
@@ -111,7 +111,7 @@ export default function Projects() {
                     }`}>
                       {project.title}
                     </h3>
-                    <p className="accent-hover-card__copy mt-4 max-w-xl text-sm leading-6">{project.description}</p>
+                    <p className="accent-hover-card__copy mt-4 max-w-[60ch] text-sm leading-7">{project.description}</p>
                     <div className="accent-hover-card__tags mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
                       {project.tech.map((technology) => (
                         <span key={technology} className="accent-hover-card__tag rounded-full px-3 py-1 text-[11px]">

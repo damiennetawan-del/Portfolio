@@ -5,17 +5,17 @@ export default function Community() {
   return (
     <section id="community" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
       <Reveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+        <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:items-end">
           <div>
             <p className="section-kicker">Engagements</p>
             <h2 className="section-title mt-4 max-w-md">Des engagements au-delà du code.</h2>
           </div>
-          <p className="max-w-xl pb-1 text-base leading-7 text-copy">
+          <p className="max-w-[58ch] pb-1 text-base leading-7 text-copy">
             Mes communautés sont des espaces de partage, d’apprentissage et de contribution.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-12">
+        <div className="mt-12 grid gap-5 sm:mt-14 md:grid-cols-12">
           {COMMUNITY_EXPERIENCES.map((experience, index) => {
             const columnSpan = index === 0 || index === 3 ? 'md:col-span-7' : 'md:col-span-5';
 
@@ -24,20 +24,17 @@ export default function Community() {
                 <article
                   tabIndex={0}
                   aria-label={`${experience.name} — ${experience.role}`}
-                  className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${(index % 6) + 1} relative h-full overflow-hidden rounded-2xl border p-6 sm:p-8`}
+                  className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${(index % 6) + 1} relative h-full overflow-hidden rounded-3xl border p-7 sm:p-9`}
                 >
-                  <span className="accent-hover-card__number absolute -right-2 -top-8 font-display text-[8rem] font-semibold leading-none tracking-[-0.08em]" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                  <div className="relative">
+                  <div>
                     <p className="accent-hover-card__meta font-mono text-[10px] uppercase tracking-[0.16em]">
-                      Engagement · 0{index + 1}
+                      Engagement
                     </p>
-                    <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight">{experience.name}</h3>
+                    <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.035em]">{experience.name}</h3>
                     <p className="accent-hover-card__role mt-1 text-sm font-medium">
                       {experience.role}
                     </p>
-                    <p className="accent-hover-card__copy mt-5 max-w-lg text-sm leading-6">
+                    <p className="accent-hover-card__copy mt-5 max-w-[58ch] text-[0.925rem] leading-7">
                       {experience.description}
                     </p>
                     {experience.mediaPlaceholder && (

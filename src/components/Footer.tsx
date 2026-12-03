@@ -16,13 +16,13 @@ const footerLinks = [
 export default function Footer({ onNavClick }: FooterProps) {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
         <div className="grid gap-10 sm:grid-cols-[1.2fr_0.8fr]">
           <div>
             <a href="#home" onClick={(event) => { event.preventDefault(); onNavClick('home'); }} className="font-display text-xl font-semibold tracking-tight text-ink">
               DAMIENNE<span className="text-warm"></span>
             </a>
-            <p className="mt-4 max-w-md text-sm leading-6 text-copy">
+            <p className="mt-4 max-w-[52ch] text-sm leading-7 text-copy">
               Python/Django & WordPress Developer. Basée à Parakou, en formation et engagée dans les communautés du numérique.
             </p>
             <div className="mt-5 flex flex-wrap gap-4">

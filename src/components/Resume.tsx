@@ -20,28 +20,22 @@ export default function Resume() {
           </p>
         </div>
 
-        <div className="relative mt-14">
-          <div className="absolute bottom-8 left-5 top-8 w-px bg-line" aria-hidden="true" />
+        <div className="mt-12 sm:mt-16">
           {RESUME_ITEMS.map((item, index) => (
             <RevealItem key={item.id} delay={index * 0.08}>
-              <article className="relative grid gap-5 border-t border-line py-7 sm:grid-cols-[14rem_1fr] sm:gap-8 sm:py-9">
-                <div className="relative flex items-center gap-4 sm:items-start">
-                  <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-page font-mono text-xs font-medium text-accent">
-                    0{index + 1}
-                  </span>
-                  <div className="pt-1">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-                      {groupLabels[item.category]}
-                    </p>
-                    <p className="mt-1 text-xs text-muted">{item.location}</p>
-                  </div>
+              <article className="grid gap-5 border-t border-line py-7 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-10 sm:py-10">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+                    {groupLabels[item.category]}
+                  </p>
+                  <p className="mt-1 text-xs text-muted">{item.location}</p>
                 </div>
-                <div className="sm:pl-2">
+                <div>
                   <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm font-semibold text-accent">{item.subtitle}</p>
-                  <p className="mt-4 max-w-3xl text-sm leading-7 text-copy">{item.description}</p>
+                  <p className="mt-4 max-w-[72ch] text-sm leading-7 text-copy">{item.description}</p>
                   {item.verificationUrl && (
                     <a
                       href={item.verificationUrl}

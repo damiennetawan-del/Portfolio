@@ -15,14 +15,13 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="mt-14 border-t border-line">
-          {SERVICES.map((service, index) => (
-            <article key={service.id} className="grid gap-x-5 gap-y-2 border-b border-line py-6 sm:grid-cols-[3.5rem_minmax(12rem,0.8fr)_1.2fr] sm:items-start sm:gap-8 sm:py-7">
-              <span className="font-mono text-xs font-medium text-accent" aria-hidden="true">0{index + 1}</span>
-              <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">{service.title}</h3>
-              <div className="sm:col-start-3">
-                <p className="text-sm leading-6 text-copy">{service.description}</p>
-                <p className="mt-2 border-l border-accent/30 pl-3 text-sm leading-6 text-copy">{service.value}</p>
+        <div className="mt-12 border-t border-line sm:mt-16">
+          {SERVICES.map((service) => (
+            <article key={service.id} className="grid gap-x-8 gap-y-3 border-b border-line py-7 sm:grid-cols-[minmax(12rem,0.8fr)_1.2fr] sm:items-start sm:py-8">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.035em] text-ink sm:text-xl">{service.title}</h3>
+              <div className="sm:col-start-2">
+                <p className="max-w-[64ch] text-sm leading-7 text-copy">{service.description}</p>
+                <p className="mt-3 max-w-[64ch] border-l border-accent/30 pl-4 text-sm leading-7 text-muted">{service.value}</p>
               </div>
             </article>
           ))}

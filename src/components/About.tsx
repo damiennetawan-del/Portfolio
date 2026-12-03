@@ -12,11 +12,11 @@ export default function About() {
         </div>
 
         <div>
-          <p className="max-w-3xl text-lg leading-8 text-copy sm:text-xl sm:leading-9">
+          <p className="max-w-[65ch] text-lg leading-8 text-copy sm:text-xl sm:leading-9">
             {PERSONAL_INFO.bio}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
             <span className="text-sm font-medium text-ink">{PERSONAL_INFO.subRole}</span>
             <span className="hidden h-1 w-1 rounded-full bg-warm sm:block" aria-hidden="true" />
             <span className="text-sm text-muted">{PERSONAL_INFO.address}</span>
@@ -26,7 +26,7 @@ export default function About() {
             <a
               href={PERSONAL_INFO.cvUrl}
               download
-              className="interactive-control inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold text-ink hover:border-accent hover:text-accent"
+              className="interactive-control inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-semibold text-ink hover:border-accent/50 hover:bg-accent-soft/50 hover:text-accent"
             >
               <FileDown size={16} aria-hidden="true" /> Télécharger le CV
             </a>

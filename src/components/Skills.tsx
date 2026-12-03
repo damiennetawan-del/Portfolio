@@ -18,25 +18,21 @@ export default function Skills() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
-            <div className="mb-5 flex items-center justify-between gap-4">
+            <div className="mb-5">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Spécialités principales</h3>
-              <span className="font-mono text-[10px] text-muted">01 — 03</span>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-3">
               {specialties.map((skill, index) => (
                 <RevealItem key={skill.name} delay={index * 0.07}>
                   <article
                     tabIndex={0}
-                    className={`interactive-card accent-hover-card card-tone-${((index + 2) % 6) + 1} relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-2xl border p-5`}
+                    className={`interactive-card accent-hover-card card-tone-${((index + 2) % 6) + 1} flex h-full min-h-48 flex-col justify-end overflow-hidden rounded-3xl border p-6`}
                   >
-                    <span className="accent-hover-card__meta font-mono text-[10px]" aria-hidden="true">
-                      0{index + 1}
-                    </span>
-                    <div className="relative mt-8">
-                      <h4 className="font-display text-lg font-semibold">{skill.name}</h4>
-                      <p className="accent-hover-card__copy mt-2 text-sm leading-5">
+                    <div>
+                      <h4 className="font-display text-lg font-semibold tracking-[-0.03em]">{skill.name}</h4>
+                      <p className="accent-hover-card__copy mt-2 text-sm leading-6">
                         {skill.description}
                       </p>
                     </div>
@@ -47,16 +43,15 @@ export default function Skills() {
           </div>
 
           <div>
-            <div className="mb-5 flex items-center justify-between gap-4">
+            <div className="mb-5">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Technologies complémentaires</h3>
-              <span className="font-mono text-[10px] text-muted">04 — 07</span>
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-3">
               {additionalSkills.map((skill, index) => (
                 <RevealItem key={skill.name} delay={index * 0.05}>
                   <article
                     tabIndex={0}
-                    className={`accent-hover-card accent-hover-card--page card-tone-${((index + 4) % 6) + 1} grid gap-1 rounded-xl border px-4 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4`}
+                    className={`interactive-card accent-hover-card accent-hover-card--page card-tone-${((index + 4) % 6) + 1} grid gap-1 rounded-2xl border px-5 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4`}
                   >
                     <h4 className="font-display text-base font-semibold">
                       {skill.name}

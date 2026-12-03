@@ -51,15 +51,15 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
       id="main-header"
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         isScrolled
-          ? 'border-line bg-page/95 py-3 shadow-sm backdrop-blur-md'
-          : 'border-transparent bg-page/85 py-4 backdrop-blur-sm'
+          ? 'border-line/80 bg-page/90 py-3 shadow-[0_8px_28px_rgba(29,48,59,0.06)] backdrop-blur-xl'
+          : 'border-transparent bg-page/75 py-4 backdrop-blur-lg'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <button
           type="button"
           onClick={() => handleNavClick('home')}
-          className="interactive-control font-display text-lg font-bold tracking-tight text-ink hover:text-accent"
+          className="interactive-control font-display text-lg font-bold tracking-[-0.04em] text-ink hover:text-accent"
           aria-label="Retour à l’accueil"
         >
           DAMIENNE<span className="text-warm"></span>
@@ -110,7 +110,7 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full border-b border-line bg-page px-5 pb-5 pt-2 shadow-lg sm:px-8 xl:hidden"
+            className="absolute inset-x-0 top-full border-b border-line bg-surface/98 px-5 pb-5 pt-2 shadow-[0_18px_36px_rgba(29,48,59,0.10)] sm:px-8 xl:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col">
               {navLinks.map((link) => (

@@ -44,7 +44,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-hidden bg-page text-ink selection:bg-accent selection:text-white">
+      <div className="min-h-screen overflow-x-clip bg-page text-ink selection:bg-accent selection:text-white">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-white"

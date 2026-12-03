@@ -65,8 +65,8 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-5 sm:p-8">
-          <h3 className="font-display text-xl font-semibold text-ink">Écrire un message</h3>
+        <div className="contact-panel rounded-3xl border border-line p-5 shadow-[0_24px_70px_-52px_rgba(29,48,59,0.35)] sm:p-9">
+          <h3 className="font-display text-xl font-semibold tracking-[-0.03em] text-ink">Écrire un message</h3>
           <p className="mt-2 text-sm leading-6 text-copy">
             Le formulaire prépare un courriel dans votre application de messagerie. Vous pourrez le relire avant l’envoi.
           </p>

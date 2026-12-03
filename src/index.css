@@ -3,16 +3,16 @@
 
 :root {
   color-scheme: light;
-  --page: #f7f6f1;
+  --page: #f6f5f0;
   --surface: #fffefa;
-  --surface-strong: #eeece4;
+  --surface-strong: #ecefe9;
   --ink: #1d303b;
-  --copy: #171717;
-  --muted: #4a4a4a;
-  --line: #dce1dc;
+  --copy: #26363b;
+  --muted: #536168;
+  --line: #d8dfda;
   --accent: #176b70;
   --accent-strong: #105359;
-  --accent-soft: #e4f0ed;
+  --accent-soft: #e2efeb;
   --warm: #8b5a3a;
 }
 
@@ -47,6 +47,7 @@
   button,
   a {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   :focus-visible {
@@ -60,28 +61,39 @@
 }
 
 @layer components {
+  .hero-surface {
+    background-color: var(--page);
+    background-image: radial-gradient(ellipse at 75% 46%, rgb(23 107 112 / 8%), transparent 34%);
+  }
+
+  .contact-panel {
+    background-color: var(--surface);
+    background-image: linear-gradient(135deg, rgb(23 107 112 / 4%), transparent 46%);
+  }
+
   .section-kicker {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent;
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.19em] text-accent;
   }
 
   .section-title {
-    @apply font-display text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-ink;
+    @apply font-display text-balance text-[clamp(2.25rem,4.4vw,3.85rem)] font-semibold leading-[0.99] tracking-[-0.055em] text-ink;
   }
 
   .form-label {
-    @apply mb-2 block text-xs font-semibold text-ink;
+    @apply mb-2 block text-xs font-semibold tracking-[0.01em] text-ink;
   }
 
   .form-control {
-    @apply min-h-12 w-full rounded-xl border border-line bg-page px-4 py-3 text-sm text-ink transition-colors placeholder:text-muted/70 hover:border-accent/40 focus:border-accent focus:outline-none;
+    @apply min-h-12 w-full rounded-xl border border-line bg-page px-4 py-3 text-sm text-ink transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-muted/70 hover:border-accent/40 focus:border-accent focus:bg-surface focus:outline-none focus:ring-4 focus:ring-accent/10;
   }
 
   .interactive-control {
-    @apply transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-out;
+    @apply transition-[color,background-color,border-color,transform,box-shadow] duration-250 ease-out;
   }
 
   .interactive-card {
-    @apply transition-[border-color,background-color,transform,box-shadow] duration-500 ease-out;
+    @apply transition-[border-color,background-color,transform,box-shadow] duration-300 ease-out;
+    box-shadow: 0 1px 2px rgb(29 48 59 / 3%);
   }
 
   .accent-hover-card {
@@ -91,32 +103,30 @@
     --card-meta: var(--muted);
     --card-role: var(--accent);
     --card-copy: var(--copy);
-    --card-number: rgb(23 107 112 / 8%);
     --card-tag-background: var(--surface);
     --card-tag-foreground: var(--muted);
     --card-subpanel-background: var(--surface);
     --card-subpanel-border: var(--line);
-    --card-hover-background: var(--accent);
-    --card-hover-border: var(--accent);
-    --card-hover-foreground: var(--ink);
-    --card-hover-meta: var(--muted);
-    --card-hover-role: var(--accent);
-    --card-hover-copy: var(--copy);
-    --card-hover-number: rgb(23 107 112 / 8%);
-    --card-hover-tag-background: var(--surface);
-    --card-hover-tag-foreground: var(--muted);
-    --card-hover-subpanel-background: var(--surface);
-    --card-hover-subpanel-border: var(--line);
+    --card-hover-background: color-mix(in srgb, var(--card-background) 88%, var(--accent) 12%);
+    --card-hover-border: color-mix(in srgb, var(--card-border) 70%, var(--accent) 30%);
+    --card-hover-foreground: var(--card-foreground);
+    --card-hover-meta: var(--card-meta);
+    --card-hover-role: var(--card-role);
+    --card-hover-copy: var(--card-copy);
+    --card-hover-tag-background: var(--card-tag-background);
+    --card-hover-tag-foreground: var(--card-tag-foreground);
+    --card-hover-subpanel-background: var(--card-subpanel-background);
+    --card-hover-subpanel-border: var(--card-subpanel-border);
     --card-hover-tags-border: var(--card-hover-border);
     background-color: var(--card-background);
     border-color: var(--card-border);
     color: var(--card-foreground);
     transition:
-      background-color 420ms ease,
-      border-color 420ms ease,
-      color 420ms ease,
-      box-shadow 420ms ease,
-      transform 420ms ease;
+      background-color 340ms ease,
+      border-color 340ms ease,
+      color 340ms ease,
+      box-shadow 340ms ease,
+      transform 340ms ease;
   }
 
   .accent-hover-card--page {
@@ -167,7 +177,6 @@
     --card-meta: rgb(255 255 255 / 76%);
     --card-role: #c5e1d9;
     --card-copy: rgb(255 255 255 / 90%);
-    --card-number: rgb(255 255 255 / 12%);
     --card-tag-background: rgb(255 255 255 / 12%);
     --card-tag-foreground: #fffefa;
     --card-subpanel-background: rgb(255 255 255 / 8%);
@@ -178,7 +187,6 @@
     --card-hover-meta: rgb(255 255 255 / 80%);
     --card-hover-role: #c5e1d9;
     --card-hover-copy: rgb(255 255 255 / 92%);
-    --card-hover-number: rgb(255 255 255 / 14%);
     --card-hover-tag-background: rgb(255 255 255 / 12%);
     --card-hover-tag-foreground: #fffefa;
     --card-hover-subpanel-background: rgb(255 255 255 / 8%);
@@ -189,13 +197,12 @@
   .accent-hover-card__meta,
   .accent-hover-card__role,
   .accent-hover-card__copy,
-  .accent-hover-card__number,
   .accent-hover-card__tag,
   .accent-hover-card__subpanel {
     transition:
-      background-color 420ms ease,
-      border-color 420ms ease,
-      color 420ms ease;
+      background-color 340ms ease,
+      border-color 340ms ease,
+      color 340ms ease;
   }
 
   .accent-hover-card__meta {
@@ -208,10 +215,6 @@
 
   .accent-hover-card__copy {
     color: var(--card-copy);
-  }
-
-  .accent-hover-card__number {
-    color: var(--card-number);
   }
 
   .accent-hover-card__tag {
@@ -235,13 +238,23 @@
     --card-meta: var(--card-hover-meta);
     --card-role: var(--card-hover-role);
     --card-copy: var(--card-hover-copy);
-    --card-number: var(--card-hover-number);
     --card-tag-background: var(--card-hover-tag-background);
     --card-tag-foreground: var(--card-hover-tag-foreground);
     --card-subpanel-background: var(--card-hover-subpanel-background);
     --card-subpanel-border: var(--card-hover-subpanel-border);
-    box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
+    box-shadow: 0 0 0 4px rgb(23 107 112 / 12%), 0 18px 38px rgb(29 48 59 / 10%);
     outline-color: var(--accent);
+  }
+
+  .accent-hover-card:active {
+    --card-background: var(--card-hover-background);
+    --card-border: var(--card-hover-border);
+  }
+
+  @media (max-width: 640px) {
+    .hero-surface {
+      background-image: radial-gradient(ellipse at 62% 70%, rgb(23 107 112 / 6%), transparent 40%);
+    }
   }
 
   .accent-hover-card:focus-visible .accent-hover-card__tags {
@@ -256,12 +269,12 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .interactive-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgb(29 48 59 / 7%);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 46px rgb(29 48 59 / 9%);
   }
 
   .interactive-control:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 }
 
@@ -273,12 +286,11 @@
     --card-meta: var(--card-hover-meta);
     --card-role: var(--card-hover-role);
     --card-copy: var(--card-hover-copy);
-    --card-number: var(--card-hover-number);
     --card-tag-background: var(--card-hover-tag-background);
     --card-tag-foreground: var(--card-hover-tag-foreground);
     --card-subpanel-background: var(--card-hover-subpanel-background);
     --card-subpanel-border: var(--card-hover-subpanel-border);
-    box-shadow: 0 16px 36px rgb(29 48 59 / 12%);
+    box-shadow: 0 20px 46px rgb(29 48 59 / 11%);
   }
 
   .accent-hover-card:hover .accent-hover-card__tags {

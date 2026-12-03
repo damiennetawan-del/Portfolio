@@ -10,9 +10,9 @@ interface RevealProps {
 }
 
 const offsets = {
-  up: { x: 0, y: 14 },
-  left: { x: -14, y: 0 },
-  right: { x: 14, y: 0 }
+  up: { x: 0, y: 18 },
+  left: { x: -18, y: 0 },
+  right: { x: 18, y: 0 }
 };
 
 export default function Reveal({
@@ -30,7 +30,7 @@ export default function Reveal({
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{
-        duration: shouldReduceMotion ? 0 : 0.68,
+        duration: shouldReduceMotion ? 0 : 0.6,
         delay: shouldReduceMotion ? 0 : delay,
         ease: [0.22, 1, 0.36, 1]
       }}
@@ -55,7 +55,7 @@ export function RevealItem({
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{
-        duration: shouldReduceMotion ? 0 : 0.58,
+        duration: shouldReduceMotion ? 0 : 0.52,
         delay: shouldReduceMotion ? 0 : delay,
         ease: [0.22, 1, 0.36, 1]
       }}
